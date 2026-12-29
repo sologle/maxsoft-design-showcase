@@ -596,7 +596,7 @@
       </g>`;
     }).join('');
 
-    rbSvg.innerHTML = `<defs>${defs}</defs>${edgeSvg}<circle id="rb-fire-dot" class="rb-token" r="6" cx="-20" cy="-20"/>`;
+    rbSvg.innerHTML = `<defs>${defs}</defs>${edgeSvg}<circle id="rb-fire-halo" class="rb-token-halo" r="16" cx="-20" cy="-20"/><circle id="rb-fire-dot" class="rb-token" r="8.5" cx="-20" cy="-20"/>`;
 
     rbNodes.innerHTML = ROUTE_NODES.map((n) => {
       const sel = STATE.routeSelected?.kind === 'node' && STATE.routeSelected.id === n.id;
@@ -709,13 +709,27 @@
     STATE.routeFireEdge = edgeId;
     renderRouteBoard();
     const dot = document.getElementById('rb-fire-dot');
+    const halo = document.getElementById('rb-fire-halo');
     const pathEl = edgeId ? document.getElementById(`path-${edgeId}`) : null;
     if (dot && pathEl && typeof progress === 'number') {
+      const p = Math.max(0, Math.min(1, progress));
       const len = pathEl.getTotalLength();
-      const pt = pathEl.getPointAtLength(Math.max(0, Math.min(1, progress)) * len);
+      const pt = pathEl.getPointAtLength(p * len);
       dot.setAttribute('cx', pt.x.toFixed(1));
       dot.setAttribute('cy', pt.y.toFixed(1));
       dot.classList.add('is-active');
+      if (halo) {
+        halo.setAttribute('cx', pt.x.toFixed(1));
+        halo.setAttribute('cy', pt.y.toFixed(1));
+        halo.classList.add('is-active');
+      }
+      if (p >= 0.82) {
+        const edge = ROUTE_EDGES.find((x) => x.id === edgeId);
+        if (edge) {
+          const targetEl = rbNodes.querySelector(`[data-node-id="${edge.to}"]`);
+          if (targetEl) targetEl.classList.add('is-target');
+        }
+      }
     }
   }
 
@@ -994,6 +1008,256 @@
         }
       });
     },
+    resetTransientUI() {
+      if (lightbox) {
+        lightbox.hidden = true;
+        lightbox.style.opacity = '';
+        const card = lightbox.querySelector('.img-lightbox__card');
+        if (card) card.style.transform = '';
+      }
+      if (stMenu) {
+        stMenu.hidden = true;
+        stMenu.style.opacity = '';
+        stMenu.style.transform = '';
+        stTrigger?.setAttribute('aria-expanded', 'false');
+      }
+      if (mobDrawer) mobDrawer.hidden = true;
+      if (aiDrawer) {
+        aiDrawer.hidden = true;
+        aiDrawer.style.opacity = '';
+        aiDrawer.style.transform = '';
+        aiDrawer.style.maxHeight = '';
+        aiDrawer.style.marginTop = '';
+        aiDrawer.style.paddingTop = '';
+        aiDrawer.style.paddingBottom = '';
+        aiDrawer.style.overflow = '';
+        aiDrawer.style.borderWidth = '';
+      }
+      if (aiPane) {
+        aiPane.hidden = true;
+        aiPane.style.clipPath = '';
+        aiPane.style.opacity = '';
+      }
+      aiOpen = false;
+      if (aiToggleBtn) {
+        aiToggleBtn.setAttribute('aria-expanded', 'false');
+        aiToggleBtn.classList.remove('is-hover');
+        aiToggleBtn.style.opacity = '';
+        const art = aiToggleBtn.querySelector('.kb-assistant-toggle-art');
+        const tip = aiToggleBtn.querySelector('.kb-assistant-toggle-tip');
+        const m1 = aiToggleBtn.querySelector('.rgp2-m1');
+        const m2 = aiToggleBtn.querySelector('.rgp2-m2');
+        if (art) { art.style.transform = ''; art.style.boxShadow = ''; }
+        if (tip) { tip.style.opacity = ''; tip.style.visibility = ''; tip.style.transform = ''; }
+        if (m1) m1.style.opacity = '';
+        if (m2) m2.style.opacity = '';
+        aiToggleBtn.querySelectorAll('.rgp2-iris, .rgp2-gt').forEach((el) => { el.style.transform = ''; });
+      }
+      if (vtPill) {
+        vtPill.dataset.mode = 'search';
+        vtPill.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.searchMode === 'search')));
+        const th = vtPill.querySelector('.vt-mode-pill__thumb');
+        if (th) { th.style.transform = ''; th.style.background = ''; }
+      }
+      document.querySelectorAll('.sec-card').forEach((c) => {
+        c.classList.remove('is-hover');
+        c.style.transform = '';
+        c.style.boxShadow = '';
+        c.style.borderColor = '';
+        c.style.removeProperty('--spot-op');
+        const ic = c.querySelector('.sec-card__ico');
+        if (ic) ic.style.transform = '';
+      });
+      document.querySelectorAll('#screen-home .us-row').forEach((el) => {
+        el.classList.remove('is-hover');
+        el.style.transform = '';
+        el.style.background = '';
+      });
+      document.querySelectorAll('#hd-kanban-pane .queue-kanban__card').forEach((el) => {
+        el.classList.remove('is-hover');
+        el.style.transform = '';
+        el.style.boxShadow = '';
+        el.style.borderColor = '';
+      });
+      document.querySelectorAll('.rb-node').forEach((el) => {
+        el.classList.remove('is-hover');
+        el.style.transform = '';
+        el.style.boxShadow = '';
+      });
+      const simBox = document.getElementById('sim-result');
+      if (simBox) { simBox.hidden = true; simBox.style.opacity = ''; simBox.style.transform = ''; }
+      STATE.routeFireEdge = null;
+    },
+    setCardHoverSmooth(idx, p01, mx, my) {
+      const p = Math.max(0, Math.min(1, p01 || 0));
+      const d = STATE.design;
+      document.querySelectorAll('.sec-card').forEach((c, i) => {
+        const active = i === idx && p > 0.005;
+        const ic = c.querySelector('.sec-card__ico');
+        if (!active || d === 'contour') {
+          c.classList.remove('is-hover');
+          c.style.transform = '';
+          c.style.boxShadow = '';
+          c.style.borderColor = '';
+          c.style.removeProperty('--spot-op');
+          if (ic) ic.style.transform = '';
+          return;
+        }
+        // Выразительная градация движения: Грань 3.5px -> Среда 5.5px -> Витрина 7px + 1.02x + плавный spotlight
+        const lift = d === 'vitrina' ? 7.0 : d === 'sreda' ? 5.5 : 3.5;
+        const sc = d === 'vitrina' ? 1 + 0.02 * p : d === 'sreda' ? 1 + 0.008 * p : 1;
+        c.style.transform = `translateY(${(-lift * p).toFixed(2)}px) scale(${sc.toFixed(4)})`;
+        c.style.borderColor = `color-mix(in srgb, var(--brand) ${Math.round((d === 'gran' ? 58 : 50) * p)}%, var(--line))`;
+        const shA = (d === 'vitrina' ? 0.22 : d === 'sreda' ? 0.16 : 0.12) * p;
+        const shBlur = d === 'vitrina' ? 28 : d === 'sreda' ? 22 : 14;
+        c.style.boxShadow = `0 ${(4 + lift * 1.8 * p).toFixed(1)}px ${(8 + shBlur * p).toFixed(1)}px rgba(13, 42, 82, ${shA.toFixed(3)})`;
+        if (ic) ic.style.transform = `scale(${(1 + (d === 'vitrina' ? 0.11 : 0.08) * p).toFixed(3)})`;
+        if (d === 'vitrina') {
+          c.style.setProperty('--spot-op', p.toFixed(3));
+          if (typeof mx === 'number') {
+            c.style.setProperty('--mx', `${mx.toFixed(1)}px`);
+            c.style.setProperty('--my', `${my.toFixed(1)}px`);
+          }
+        }
+      });
+    },
+    setRowHoverSmooth(idx, p01) {
+      const p = Math.max(0, Math.min(1, p01 || 0));
+      const d = STATE.design;
+      document.querySelectorAll('#screen-home .us-row').forEach((el, i) => {
+        if (i !== idx || p <= 0.005) {
+          el.classList.remove('is-hover');
+          el.style.transform = '';
+          el.style.background = '';
+          return;
+        }
+        const dx = d === 'contour' ? 0 : d === 'vitrina' ? 5 * p : 3.5 * p;
+        el.style.transform = dx ? `translateX(${dx.toFixed(2)}px)` : '';
+        el.style.background = `color-mix(in srgb, var(--side-hover) ${Math.round(100 * p)}%, transparent)`;
+      });
+    },
+    setKanbanHoverByTicketSmooth(ticketId, p01) {
+      const p = Math.max(0, Math.min(1, p01 || 0));
+      const d = STATE.design;
+      document.querySelectorAll('#hd-kanban-pane .queue-kanban__card').forEach((el) => {
+        const match = String(el.dataset.openTicket) === String(ticketId);
+        if (!match || p <= 0.005) {
+          el.classList.remove('is-hover');
+          el.style.transform = '';
+          el.style.boxShadow = '';
+          el.style.borderColor = '';
+          return;
+        }
+        const lift = d === 'contour' ? 0 : d === 'vitrina' ? 6.5 * p : d === 'sreda' ? 5.0 * p : 3.5 * p;
+        const sc = d === 'vitrina' ? 1 + 0.02 * p : 1;
+        el.style.transform = lift ? `translateY(${(-lift).toFixed(2)}px) scale(${sc.toFixed(4)})` : '';
+        el.style.borderColor = `color-mix(in srgb, var(--brand) ${Math.round(68 * p)}%, var(--line))`;
+        if (d !== 'contour') {
+          el.style.boxShadow = `0 ${(4 + 12 * p).toFixed(1)}px ${(12 + 18 * p).toFixed(1)}px rgba(13, 42, 82, ${(0.18 * p).toFixed(3)})`;
+        }
+      });
+    },
+    setRouteHoverSmooth(nodeId, p01) {
+      const p = Math.max(0, Math.min(1, p01 || 0));
+      const d = STATE.design;
+      document.querySelectorAll('.rb-node').forEach((el) => {
+        if (el.dataset.nodeId !== nodeId || p <= 0.005) {
+          el.classList.remove('is-hover');
+          el.style.transform = '';
+          return;
+        }
+        const lift = d === 'contour' ? 0 : d === 'vitrina' ? 5.5 * p : d === 'sreda' ? 4.5 * p : 3.2 * p;
+        el.style.transform = lift ? `translateY(${(-lift).toFixed(2)}px) scale(${(1 + 0.025 * p).toFixed(4)})` : '';
+      });
+    },
+    setMascotHoverSmooth(p01) {
+      if (!aiToggleBtn || STATE.design === 'vitrina') return;
+      const p = Math.max(0, Math.min(1, p01 || 0));
+      const art = aiToggleBtn.querySelector('.kb-assistant-toggle-art');
+      const tip = aiToggleBtn.querySelector('.kb-assistant-toggle-tip');
+      const m1 = aiToggleBtn.querySelector('.rgp2-m1');
+      const m2 = aiToggleBtn.querySelector('.rgp2-m2');
+      // Более заметная реакция манула (+20% масштаб, улыбка, блеск глаз и подсказка)
+      if (art) {
+        art.style.transform = `scale(${(1 + 0.2 * p).toFixed(4)})`;
+        art.style.boxShadow = p > 0.02
+          ? `0 0 0 1.5px color-mix(in srgb, var(--ms-primary) ${Math.round(45 * p)}%, var(--ms-border)), 0 ${(8 + 8 * p).toFixed(1)}px ${(20 + 14 * p).toFixed(1)}px color-mix(in srgb, var(--ms-primary) ${Math.round(18 + 18 * p)}%, transparent)`
+          : '';
+      }
+      if (m1) m1.style.opacity = (1 - p).toFixed(3);
+      if (m2) m2.style.opacity = p.toFixed(3);
+      aiToggleBtn.querySelectorAll('.rgp2-iris').forEach((el) => { el.style.transform = `scale(${(1 + 0.14 * p).toFixed(3)})`; });
+      aiToggleBtn.querySelectorAll('.rgp2-gt').forEach((el) => { el.style.transform = `scale(${(1 + 0.55 * p).toFixed(3)})`; });
+      if (tip) {
+        tip.style.opacity = p.toFixed(3);
+        tip.style.visibility = p > 0.02 ? 'visible' : 'hidden';
+        tip.style.transform = `translate3d(0, ${((1 - p) * 8).toFixed(2)}px, 0) scale(${(0.92 + 0.08 * p).toFixed(4)})`;
+      }
+    },
+    setVitrinaModeSmooth(thumbPos, drawerP01, query) {
+      if (!vtPill) return;
+      const pos = Math.max(-0.04, Math.min(1.06, thumbPos || 0));
+      const isAi = pos >= 0.45;
+      vtPill.dataset.mode = isAi ? 'ai' : 'search';
+      vtPill.querySelectorAll('button').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.searchMode === (isAi ? 'ai' : 'search')));
+      });
+      const th = vtPill.querySelector('.vt-mode-pill__thumb');
+      if (th) th.style.transform = `translateX(${(pos * 100).toFixed(2)}%)`;
+      if (homeSearchInput) {
+        homeSearchInput.placeholder = isAi ? 'Спросите ИИ-помощника своими словами…' : 'Поиск по базе знаний';
+      }
+      const dp = Math.max(0, Math.min(1, drawerP01 || 0));
+      if (aiDrawer) {
+        aiDrawer.hidden = dp <= 0.005;
+        if (dp > 0.005) {
+          if (query) {
+            document.getElementById('home-ai-q').textContent = query;
+            const ansEl = document.getElementById('home-ai-ans');
+            if (ansEl && AI_ANSWERS[query]) ansEl.innerHTML = AI_ANSWERS[query];
+          }
+          // Плавное раскрытие высоты контейнера (устраняет скачок карточек вниз на 105px!)
+          aiDrawer.style.overflow = 'hidden';
+          aiDrawer.style.maxHeight = `${(dp * 210).toFixed(1)}px`;
+          aiDrawer.style.marginTop = `${(dp * 12).toFixed(1)}px`;
+          aiDrawer.style.paddingTop = `${(dp * 14).toFixed(1)}px`;
+          aiDrawer.style.paddingBottom = `${(dp * 14).toFixed(1)}px`;
+          aiDrawer.style.borderWidth = dp < 0.08 ? '0px' : '1px';
+          aiDrawer.style.opacity = Math.min(1, dp * 1.25).toFixed(3);
+          aiDrawer.style.transform = `translateY(${((1 - dp) * -6).toFixed(2)}px)`;
+        }
+      }
+    },
+    setLightboxSmooth(p01) {
+      const p = Math.max(0, Math.min(1, p01 || 0));
+      if (!lightbox) return;
+      lightbox.hidden = p <= 0.005;
+      if (p > 0.005) {
+        lightbox.style.opacity = p.toFixed(3);
+        const card = lightbox.querySelector('.img-lightbox__card');
+        if (card) card.style.transform = `translateY(${((1 - p) * 16).toFixed(2)}px) scale(${(0.93 + 0.07 * p).toFixed(4)})`;
+      }
+    },
+    setStatusMenuSmooth(p01) {
+      const p = Math.max(0, Math.min(1, p01 || 0));
+      if (!stMenu) return;
+      stMenu.hidden = p <= 0.005;
+      stTrigger?.setAttribute('aria-expanded', String(p > 0.005));
+      if (p > 0.005) {
+        stMenu.style.opacity = p.toFixed(3);
+        stMenu.style.transform = `translateY(${((1 - p) * -6).toFixed(2)}px) scale(${(0.97 + 0.03 * p).toFixed(4)})`;
+      }
+    },
+    setScenarioResultSmooth(text, p01) {
+      const box = document.getElementById('sim-result');
+      const p = Math.max(0, Math.min(1, p01 || 0));
+      if (!box) return;
+      if (!text || p <= 0.005) { box.hidden = true; return; }
+      document.getElementById('sim-result-text').textContent = text;
+      box.hidden = false;
+      box.style.opacity = p.toFixed(3);
+      box.style.transform = `translateY(${((1 - p) * 6).toFixed(2)}px)`;
+    },
     setRowHover(idx) {
       document.querySelectorAll('#screen-home .us-row').forEach((el, i) => el.classList.toggle('is-hover', i === idx));
     },
@@ -1034,8 +1298,10 @@
       if (open && aiPane) {
         const p = Math.max(0, Math.min(1, revealProgress));
         if (p < 0.995) {
-          const r = 34 + p * 1120;
-          aiPane.style.clipPath = `circle(${r.toFixed(1)}px at calc(100% - 58px) calc(100% - 58px))`;
+          const rect = aiPane.getBoundingClientRect();
+          const reach = Math.hypot(rect.width || 380, rect.height || 760) + 12;
+          const r = 34 + p * (reach - 34);
+          aiPane.style.clipPath = `circle(${r.toFixed(1)}px at calc(100% - 56px) calc(100% - 56px))`;
         } else {
           aiPane.style.clipPath = '';
         }

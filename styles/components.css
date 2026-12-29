@@ -68,13 +68,23 @@
   color: var(--brand-text);
 }
 
-/* В режиме покадрового рендера видео отключаем все CSS-переходы и анимации,
-   чтобы смена экрана, активной вкладки навигации и зума схемы применялась мгновенно */
+/* В режиме покадрового рендера видео отключаем CSS-переходы/анимации и полосы прокрутки,
+   чтобы раскладка не сдвигалась на 15px при появлении/скрытии полосы прокрутки */
 html[data-embed="1"] *,
 html[data-embed="1"] *::before,
 html[data-embed="1"] *::after {
   transition: none !important;
   animation: none !important;
+}
+html[data-embed="1"] .us-body,
+html[data-embed="1"] .kb-assistant__body,
+html[data-embed="1"] .us-col__body {
+  scrollbar-width: none !important;
+}
+html[data-embed="1"] .us-body::-webkit-scrollbar,
+html[data-embed="1"] .kb-assistant__body::-webkit-scrollbar,
+html[data-embed="1"] .us-col__body::-webkit-scrollbar {
+  display: none !important;
 }
 
 /* Панель ответа ИИ-помощника (реальная возможность v3.10) */
@@ -489,10 +499,20 @@ html[data-embed="1"] *::after {
 .rb-token {
   fill: var(--success);
   stroke: var(--surface);
-  stroke-width: 2;
+  stroke-width: 2.5;
   opacity: 0;
 }
-.rb-token.is-active { opacity: 1; }
+.rb-token-halo {
+  fill: color-mix(in srgb, var(--success) 26%, transparent);
+  opacity: 0;
+}
+.rb-token.is-active,
+.rb-token-halo.is-active { opacity: 1; }
+.rb-node.is-target {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4.5px var(--success) !important;
+  border-color: var(--success) !important;
+  z-index: 5;
+}
 .rb-node {
   position: absolute;
   width: 214px;

@@ -528,19 +528,17 @@ html[data-design="vitrina"] .sec-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(49, 145, 209, 0.16), transparent 65%);
-  opacity: 0;
+  background: radial-gradient(230px circle at var(--mx, 50%) var(--my, 50%), rgba(49, 145, 209, 0.24), transparent 66%);
+  opacity: var(--spot-op, 0);
   transition: opacity 220ms;
   pointer-events: none;
 }
-html[data-design="vitrina"] .sec-card:hover,
-html[data-design="vitrina"] .sec-card.is-hover {
-  transform: translateY(-3px);
+html[data-design="vitrina"] .sec-card:hover {
+  transform: translateY(-4px);
   box-shadow: var(--vt-shadow-lg);
   border-color: color-mix(in srgb, var(--brand) 38%, transparent);
 }
-html[data-design="vitrina"] .sec-card:hover::before,
-html[data-design="vitrina"] .sec-card.is-hover::before { opacity: 1; }
+html[data-design="vitrina"] .sec-card:hover::before { opacity: 1; }
 html[data-design="vitrina"] .sec-card__ico {
   width: 36px;
   height: 36px;

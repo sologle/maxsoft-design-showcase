@@ -113,8 +113,8 @@ html[data-embed="1"] .kb-assistant-toggle {
 /* Облачко-подсказка с хвостиком */
 .kb-assistant-toggle-tip {
   position: absolute;
-  right: 0;
-  bottom: calc(100% + 12px);
+  right: 4px;
+  bottom: calc(100% + 14px);
   box-sizing: border-box;
   padding: 6px 11px 7px;
   white-space: nowrap;
