@@ -1,0 +1,715 @@
+/* Дополнительные реальные компоненты Контура v3.3–v3.10:
+   - Канбан очереди обращений (v3.6, queue-kanban.css)
+   - Смена статуса чипом (v3.8, ticket-status-trigger)
+   - Конструктор маршрутов (FB2-10, route-builder.css)
+   - ИИ-помощник (v3.10), живой видеоплеер и просмотр изображений на странице */
+
+/* Дополнительные иконки Lucide (1.75) */
+.ms-i--sparkles{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z'/%3E%3Cpath d='M20 3v4'/%3E%3Cpath d='M22 5h-4'/%3E%3Cpath d='M4 17v2'/%3E%3Cpath d='M5 18H3'/%3E%3C/svg%3E")}
+.ms-i--kanban{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Cpath d='M8 7v7'/%3E%3Cpath d='M12 7v4'/%3E%3Cpath d='M16 7v9'/%3E%3C/svg%3E")}
+.ms-i--network{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='16' y='16' width='6' height='6' rx='1'/%3E%3Crect x='2' y='16' width='6' height='6' rx='1'/%3E%3Crect x='9' y='2' width='6' height='6' rx='1'/%3E%3Cpath d='M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3'/%3E%3Cpath d='M12 12V8'/%3E%3C/svg%3E")}
+.ms-i--fullscreen{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7V5a2 2 0 0 1 2-2h2'/%3E%3Cpath d='M17 3h2a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M21 17v2a2 2 0 0 1-2 2h-2'/%3E%3Cpath d='M7 21H5a2 2 0 0 1-2-2v-2'/%3E%3Crect width='10' height='8' x='7' y='8' rx='1'/%3E%3C/svg%3E")}
+.ms-i--wand{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72'/%3E%3Cpath d='m14 7 3 3'/%3E%3Cpath d='M5 6v4'/%3E%3Cpath d='M19 14v4'/%3E%3Cpath d='M10 2v2'/%3E%3Cpath d='M7 8H3'/%3E%3Cpath d='M21 16h-4'/%3E%3Cpath d='M11 3H9'/%3E%3C/svg%3E")}
+.ms-i--zap{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z'/%3E%3C/svg%3E")}
+.ms-i--palette{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13.5' cy='6.5' r='.5' fill='currentColor'/%3E%3Ccircle cx='17.5' cy='10.5' r='.5' fill='currentColor'/%3E%3Ccircle cx='8.5' cy='7.5' r='.5' fill='currentColor'/%3E%3Ccircle cx='6.5' cy='12.5' r='.5' fill='currentColor'/%3E%3Cpath d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z'/%3E%3C/svg%3E")}
+
+/* Верхняя навигация скрыта в Контуре и Среде (включается только в Витрине) */
+.vt-topbar { display: none; }
+.vt-progress { display: none; }
+.vt-hero-badge { display: none; }
+.vt-mode-pill { display: none; }
+.home-sections-cards { display: none; }
+
+/* ИИ-помощник: ссылка на главной в Контуре (ClientHome.tsx) и отступ до блоков */
+.home-search-meta {
+  margin-bottom: 24px;
+}
+.home-ai-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--brand-text);
+  font: 500 13px/20px var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+}
+.home-ai-link:hover { color: var(--brand-hover); }
+
+/* Двухстрочный перенос длинных названий в дереве разделов (FB2-28) */
+.us-tree__row {
+  align-items: flex-start;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.us-tree__label {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Вложение в сообщении обращения */
+.msg-att {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+  font: 500 12px/16px var(--font-sans);
+  color: var(--brand-text);
+}
+
+/* Свободное место снизу для плавающей кнопки «Настройки показа» вне режима видео */
+html:not([data-embed="1"]) .us-pg,
+html:not([data-embed="1"]) .us-doc {
+  padding-bottom: 92px;
+}
+/* В режиме покадрового рендера видео смена колонок и зума схемы мгновенна */
+html[data-embed="1"] .us-app,
+html[data-embed="1"] .rb-viewport {
+  transition: none !important;
+}
+
+/* Панель ответа ИИ-помощника (реальная возможность v3.10) */
+.ai-drawer {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.ai-drawer__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font: 600 13px/18px var(--font-sans);
+}
+.ai-drawer__head .ms-i { color: var(--brand-text); }
+.ai-drawer__close { margin-left: auto; }
+.ai-drawer__q {
+  padding: 8px 10px;
+  background: var(--sunken);
+  border-radius: var(--radius-md);
+  font: 500 13px/18px var(--font-sans);
+  margin-bottom: 10px;
+}
+.ai-drawer__ans {
+  font: 400 13.5px/21px var(--font-sans);
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.ai-drawer__refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font: 400 12px/16px var(--font-sans);
+  color: var(--muted);
+}
+.ai-drawer__refs a {
+  color: var(--brand-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+.ai-drawer__refs a:hover { text-decoration: underline; }
+
+/* Экран-переключатель (4 экрана в одном DOM) */
+.app-screen[hidden] { display: none !important; }
+.app-screen { min-height: 100%; }
+
+/* Улучшенный реальный видеоплеер внутри статьи */
+.ms-video__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0e1b2a;
+  cursor: pointer;
+}
+.ms-video__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 240ms cubic-bezier(.23,1,.32,1), filter 200ms;
+}
+.ms-video__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(12, 24, 38, 0.28);
+  transition: background 180ms;
+}
+.ms-video__screen:hover .ms-video__overlay { background: rgba(12, 24, 38, 0.16); }
+.ms-video.is-playing .ms-video__overlay { background: rgba(12, 24, 38, 0.04); }
+.ms-video.is-playing .ms-video__big { opacity: 0; transform: scale(0.85); pointer-events: none; }
+.ms-video__big {
+  transition: transform 200ms cubic-bezier(.23,1,.32,1), opacity 180ms, background 180ms;
+  cursor: pointer;
+}
+.ms-video__screen:hover .ms-video__big { transform: scale(1.06); background: rgba(20, 93, 168, 0.88); border-color: #fff; }
+.ms-video__live-hud {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: rgba(12, 24, 36, 0.82);
+  color: #e8eef5;
+  font: 500 12px/16px var(--font-sans);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms, transform 200ms;
+  pointer-events: none;
+}
+.ms-video.is-playing .ms-video__live-hud { opacity: 1; transform: translateY(0); }
+.ms-video__track {
+  flex: 1 1 auto;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  position: relative;
+  cursor: pointer;
+}
+.ms-video__track::before, .ms-video__track::after { display: none; }
+.ms-video__fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: var(--vp, 38%);
+  background: var(--brand);
+  border-radius: 2px;
+}
+.ms-video__knob {
+  position: absolute;
+  left: var(--vp, 38%);
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 2px solid var(--surface);
+}
+
+/* Рисунок/фото с открытием в окне просмотра (решение владельца 20.10.2026) */
+.ms-fig__frame {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--sunken);
+  cursor: zoom-in;
+}
+.ms-fig__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 240ms cubic-bezier(.23,1,.32,1);
+}
+.ms-fig__zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: var(--radius-md);
+  background: rgba(20, 40, 59, 0.82);
+  color: #fff;
+  font: 500 12px/16px var(--font-sans);
+  opacity: 0;
+  transition: opacity 160ms;
+}
+.ms-fig__frame:hover .ms-fig__zoom-hint { opacity: 1; }
+
+/* Окно просмотра фото (Lightbox) */
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(12, 22, 34, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.img-lightbox__card {
+  width: min(980px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-overlay);
+  overflow: hidden;
+}
+.img-lightbox__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font: 600 13px/18px var(--font-sans);
+}
+.img-lightbox__body {
+  padding: 16px;
+  background: var(--sunken);
+}
+.img-lightbox__body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+/* ===== Helpdesk: Канбан очереди (v3.6, queue-kanban.css) ===== */
+.queue-pres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 12px 0 8px;
+}
+.queue-kanban {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 2px 16px;
+}
+.queue-kanban__column {
+  flex: 1 0 280px;
+  min-width: 268px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--sunken);
+}
+.queue-kanban__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 10px 6px 12px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  font: 600 13px/18px var(--font-sans);
+}
+.queue-kanban__head h3 { margin: 0 auto 0 0; font: 600 13px/18px var(--font-sans); }
+.queue-kanban__column[data-kind='new'] .queue-kanban__head { background: var(--status-new-bg); color: var(--status-new); }
+.queue-kanban__column[data-kind='working'] .queue-kanban__head { background: var(--status-working-bg); color: var(--status-working); }
+.queue-kanban__column[data-kind='waiting'] .queue-kanban__head { background: var(--status-waiting-bg); color: var(--status-waiting); }
+.queue-kanban__column[data-kind='review'] .queue-kanban__head { background: var(--status-review-bg); color: var(--status-review); }
+.queue-kanban__column[data-kind='closed'] .queue-kanban__head { background: var(--status-closed-bg); color: var(--status-closed); }
+.queue-kanban__count {
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 12px/16px var(--font-mono);
+  text-align: center;
+}
+.queue-kanban__cards {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.queue-kanban__card {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 120ms cubic-bezier(.23,1,.32,1);
+}
+.queue-kanban__card:hover { border-color: var(--brand); }
+.queue-kanban__num { font: 400 12px/16px var(--font-mono); color: var(--muted); }
+.queue-kanban__subj { font: 600 13px/18px var(--font-sans); color: var(--ink); }
+.queue-kanban__meta {
+  font: 400 12px/16px var(--font-sans);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+.queue-kanban__co { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.queue-kanban__dt { flex: none; white-space: nowrap; }
+
+/* Смена статуса чипом (v3.8) */
+.status-picker { position: relative; display: inline-flex; }
+.ticket-status-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: var(--radius-sm);
+  font: 600 12px/16px var(--font-sans);
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms;
+}
+.ticket-status-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 40;
+  min-width: 228px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-overlay);
+}
+.ticket-status-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink);
+  font: 500 12px/16px var(--font-sans);
+  cursor: pointer;
+  text-align: left;
+}
+.ticket-status-menu button:hover { background: var(--sunken); }
+
+/* ===== Конструктор маршрутов (FB2-10, route-builder.css) ===== */
+.rb-page { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.rb-routebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.rb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font: 600 12px/16px var(--font-sans);
+  background: var(--sunken);
+  color: var(--ink);
+}
+.rb-tag[data-tone='ok'] { background: var(--success-bg); color: var(--success); }
+.rb-tag[data-tone='info'] { background: var(--brand-soft); color: var(--brand-text); }
+.rb-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+.rb-work[data-inspector='closed'] { grid-template-columns: minmax(0, 1fr); }
+.rb-work[data-inspector='closed'] .rb-inspector { display: none; }
+.rb-cv { display: flex; flex-direction: column; min-width: 0; }
+.rb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.rb-legend { display: flex; flex-wrap: wrap; gap: 5px; }
+.rb-lines { display: flex; gap: 10px; align-items: center; font: 400 12px/16px var(--font-sans); color: var(--muted); }
+.rb-lines span { display: inline-flex; align-items: center; gap: 5px; }
+.rb-zoom { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.rb-zoom__val { min-width: 38px; text-align: center; font: 400 12px/16px var(--font-mono); color: var(--muted); }
+.rb-stage {
+  position: relative;
+  height: 368px;
+  overflow: hidden;
+  background: var(--sunken);
+  background-image: radial-gradient(color-mix(in srgb, var(--line-strong) 55%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.rb-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 740px;
+  height: 356px;
+  transform-origin: top left;
+  transition: transform 180ms cubic-bezier(.23,1,.32,1);
+}
+.rb-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.rb-edge-path {
+  fill: none;
+  stroke: var(--ec);
+  stroke-width: 1.8;
+  transition: stroke-width 140ms, opacity 140ms;
+}
+.rb-edge-path--auto { stroke-dasharray: 7 5; }
+.rb-edge-group.is-dim { opacity: 0.22; }
+.rb-edge-group.is-hot .rb-edge-path { stroke-width: 2.8; }
+.rb-edge-group.is-fire .rb-edge-path { stroke-width: 3.2; stroke: var(--success); stroke-dasharray: none; }
+.rb-token {
+  fill: var(--success);
+  stroke: var(--surface);
+  stroke-width: 2;
+  opacity: 0;
+}
+.rb-token.is-active { opacity: 1; }
+.rb-node {
+  position: absolute;
+  width: 196px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1.25px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border-radius: var(--radius-lg);
+  background: var(--cb);
+  color: var(--c);
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 140ms, border-color 140ms, box-shadow 160ms, transform 160ms;
+}
+.rb-node:hover { border-color: var(--c); }
+.rb-node.is-selected {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand);
+  z-index: 4;
+}
+.rb-node.is-dim { opacity: 0.34; }
+.rb-node[data-family='new'] { --c: var(--status-new); --cb: var(--status-new-bg); }
+.rb-node[data-family='working'] { --c: var(--status-working); --cb: var(--status-working-bg); }
+.rb-node[data-family='waiting'] { --c: var(--status-waiting); --cb: var(--status-waiting-bg); }
+.rb-node[data-family='review'] { --c: var(--status-review); --cb: var(--status-review-bg); }
+.rb-node[data-family='closed'] { --c: var(--status-closed); --cb: var(--status-closed-bg); }
+.rb-node__text { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.rb-node__name { font: 600 13px/17px var(--font-sans); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rb-node__cap { font: 400 12px/16px var(--font-sans); opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-elabel {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--ec);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 3px var(--sunken);
+  font: 500 12px/16px var(--font-sans);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  z-index: 3;
+  transition: opacity 140ms, border-color 140ms, background 140ms, transform 140ms;
+}
+
+/* Адаптив 390px–760px: единая колонка без наложений во всех 3 стилях */
+@media (max-width: 760px) {
+  .us-app { grid-template-columns: minmax(0, 1fr) !important; }
+  .us-rail, .us-col { display: none !important; }
+  .us-cols { display: block !important; }
+  .us-cols__aside { margin-top: 20px; padding: 16px 0 0 !important; border-left: 0 !important; border-top: 1px solid var(--line); }
+  .us-doc { grid-template-columns: minmax(0, 1fr) !important; padding: 16px !important; }
+  .us-toc { display: none !important; }
+  .home-sections-cards { grid-template-columns: 1fr !important; }
+  .rb-work { grid-template-columns: minmax(0, 1fr) !important; }
+  .rb-inspector { border-left: 0; border-top: 1px solid var(--line); }
+  .vt-topbar { padding: 0 12px !important; gap: 8px !important; }
+  .vt-nav { overflow-x: auto; max-width: 68vw; }
+  .vt-user-pill span:last-child { display: none; }
+  .home-search-wrap .us-toolbar { flex-wrap: wrap !important; }
+  .home-search-wrap .us-search { flex: 1 1 100% !important; min-width: 100%; }
+  .vt-mode-pill { width: 100%; justify-content: stretch; margin-top: 4px; }
+  .vt-mode-pill button { flex: 1; min-width: 0 !important; }
+}
+.rb-elabel.is-dim { opacity: 0.25; }
+.rb-elabel.is-selected { background: var(--brand-soft); border-width: 2px; z-index: 5; }
+.rb-elabel.is-fire { border-color: var(--success); border-width: 2px; background: var(--success-bg); color: var(--success); }
+
+/* Инспектор свойств маршрута */
+.rb-inspector {
+  border-left: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.rb-inspector__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font: 600 13.5px/18px var(--font-sans);
+}
+.rb-inspector__body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+  flex: 1;
+}
+.rb-sec h4 {
+  margin: 0 0 6px;
+  font: 600 12px/16px var(--font-sans);
+  color: var(--muted);
+}
+.rb-edge-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rb-edge-links button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 12px/16px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.rb-edge-links button:hover { background: var(--sunken); border-color: var(--brand); }
+.rb-edge-links small { color: var(--muted); font-weight: 400; }
+
+/* Полоса «Проверить сценарий» (ScenarioStrip.tsx) */
+.rb-sim {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.rb-sim__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font: 600 13px/18px var(--font-sans);
+  border-bottom: 1px solid var(--line);
+}
+.rb-sim__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.rb-sim__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  background: var(--success-bg);
+  color: var(--success);
+  font: 500 12.5px/17px var(--font-sans);
+}
+
+/* Вспомогательный режим сравнения всех 3 вариантов в интерактивном стенде */
+.compare-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: #0d1624;
+  display: flex;
+  flex-direction: column;
+}
+.compare-modal__bar {
+  flex: none;
+  height: 48px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #132033;
+  border-bottom: 1px solid #24364f;
+  color: #e8eef5;
+  font: 500 13px/18px var(--font-sans);
+}
+.compare-modal__grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+}
+.compare-modal__cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #2b3f5b;
+  background: #fff;
+}
+.compare-modal__label {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #18273d;
+  color: #e8eef5;
+  font: 600 12px/16px var(--font-sans);
+}
+.compare-modal__framewrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+.compare-modal__framewrap iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 900px;
+  border: 0;
+  transform-origin: top left;
+}

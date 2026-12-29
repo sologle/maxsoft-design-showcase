@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ru" data-design="contour" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Максофт — Контур, Среда и Витрина</title>
+  <link rel="stylesheet" href="./fonts/contour-fonts.css">
+  <link rel="stylesheet" href="./fonts/onest.css">
+  <link rel="stylesheet" href="./fonts/manrope.css">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/bundle.css">
+  <link rel="stylesheet" href="./styles/shell.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/sreda.css">
+  <link rel="stylesheet" href="./styles/vitrina.css">
+  <link rel="stylesheet" href="./styles/showcase-dock.css">
+</head>
+<body class="ms us">
+<div class="us-app" id="us-app" data-column="none">
+
+  <!-- ===== Верхняя навигация (видна только в стиле «Витрина») ===== -->
+  <header class="vt-topbar" aria-label="Верхняя навигация">
+    <a class="vt-brand" href="#home" data-nav="home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="3115 5275 9251 8734" aria-hidden="true" style="fill-rule:evenodd;clip-rule:evenodd"><path fill="#3191D1" d="M7737.71 9543.72c-113.78,-57.64 -785.88,-950.3 -878.61,-1068.85l-1692.28 -2141.15c-207.29,-266.07 -627.32,-877.6 -914.33,-1002.8 -331.64,-144.66 -1058.17,23.32 -1114.42,682.99 -48.14,564.42 -5.41,1331.54 -5.41,1917.84 0,1277.96 0,2555.93 0,3833.89 0,426.09 -70.06,1524.22 98.23,1823.82 279.21,497.04 927.18,539.5 1296.89,189.57 194.5,-184.11 240.22,-387.38 239.85,-719.44l-0.2 -2875.44c0,-1875.7 -148.28,-1924.33 631.99,-920.38l1268.94 1606.34c352.46,437.67 543.83,844.74 1069.49,846.66 310.11,1.13 493.75,-102.86 660.02,-321.29l1273.29 -1601.88c1102.54,-1341.99 1048.3,-1572.75 1048.3,-543.95l-0.2 3834.04c-0.35,337.07 61.7,528.51 246.73,701.02 421.33,392.81 1065,233.21 1293.22,-204.9 162.74,-312.43 91.94,-1377.82 91.94,-1814.17 0,-1277.96 0,-2555.93 0,-3833.89 0,-603.24 36.21,-1325.81 -2.57,-1914.44 -19.76,-300.04 -164.73,-482.44 -355.56,-592.1 -631.46,-362.84 -959.26,-6.1 -1265.67,392.74l-2537.69 3213.03c-85.32,111.04 -346.99,478.21 -451.95,512.74z"/></svg>
+      <span>Максофт</span>
+    </a>
+    <nav class="vt-nav" aria-label="Разделы портала">
+      <a href="#home" data-nav="home" aria-current="page"><i class="ms-i ms-i--house ms-i--sm" aria-hidden="true"></i>Главная</a>
+      <a href="#article" data-nav="article"><i class="ms-i ms-i--book-open ms-i--sm" aria-hidden="true"></i>База знаний</a>
+      <a href="#helpdesk" data-nav="helpdesk"><i class="ms-i ms-i--message-square ms-i--sm" aria-hidden="true"></i>Поддержка</a>
+      <a href="#routes" data-nav="routes"><i class="ms-i ms-i--settings ms-i--sm" aria-hidden="true"></i>Маршруты</a>
+    </nav>
+    <div class="vt-top-right">
+      <button class="vt-top-btn" type="button" data-theme-toggle aria-label="Переключить тему"><i class="ms-i ms-i--moon" aria-hidden="true"></i></button>
+      <div class="vt-user-pill"><span class="ms-avatar" id="vt-avatar">ГА</span><span id="vt-user-name">Гусева А. И.</span></div>
+    </div>
+  </header>
+
+  <!-- ===== Боковая рейка (Контур v3.3 и Среда) ===== -->
+  <nav class="us-rail" aria-label="Разделы">
+    <a class="us-rail__top" href="#home" data-nav="home" aria-label="Максофт, на главную">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="3115 5275 9251 8734" class="us-mark" aria-hidden="true" style="fill-rule:evenodd;clip-rule:evenodd"><path fill="#3191D1" d="M7737.71 9543.72c-113.78,-57.64 -785.88,-950.3 -878.61,-1068.85l-1692.28 -2141.15c-207.29,-266.07 -627.32,-877.6 -914.33,-1002.8 -331.64,-144.66 -1058.17,23.32 -1114.42,682.99 -48.14,564.42 -5.41,1331.54 -5.41,1917.84 0,1277.96 0,2555.93 0,3833.89 0,426.09 -70.06,1524.22 98.23,1823.82 279.21,497.04 927.18,539.5 1296.89,189.57 194.5,-184.11 240.22,-387.38 239.85,-719.44l-0.2 -2875.44c0,-1875.7 -148.28,-1924.33 631.99,-920.38l1268.94 1606.34c352.46,437.67 543.83,844.74 1069.49,846.66 310.11,1.13 493.75,-102.86 660.02,-321.29l1273.29 -1601.88c1102.54,-1341.99 1048.3,-1572.75 1048.3,-543.95l-0.2 3834.04c-0.35,337.07 61.7,528.51 246.73,701.02 421.33,392.81 1065,233.21 1293.22,-204.9 162.74,-312.43 91.94,-1377.82 91.94,-1814.17 0,-1277.96 0,-2555.93 0,-3833.89 0,-603.24 36.21,-1325.81 -2.57,-1914.44 -19.76,-300.04 -164.73,-482.44 -355.56,-592.1 -631.46,-362.84 -959.26,-6.1 -1265.67,392.74l-2537.69 3213.03c-85.32,111.04 -346.99,478.21 -451.95,512.74z"/></svg>
+      <span class="us-word"><svg viewBox="2865.18 4605.63 62117.33 11884.98" fill="currentColor" role="img" aria-label="Максофт"><path d="M51133.19 8883.45c477.13,-63.33 792.93,244.61 943.3,519.37 383.28,700.28 515.16,3114.62 -725.08,3256.32 -938.42,107.23 -1195.49,-900.53 -1213.92,-1756.13 -19.69,-914.02 153.46,-1907.76 995.7,-2019.56zm3908.35 1.31c923.74,-125.46 1195.85,880.79 1222.38,1730.71 27.53,881.84 -133.56,1910.83 -945.3,2037.2 -958.35,149.18 -1221.62,-883.77 -1238.65,-1748.7 -17.64,-895.82 134.66,-1906.91 961.57,-2019.21zm-2735.32 -448.4c-179.62,-166.66 -330.12,-681.5 -1195.57,-849.91 -594.44,-115.66 -1216.46,43.06 -1605.82,327.83 -1611.54,1178.63 -1509.78,4664.34 19.53,5718.19 651.47,448.92 1595.54,515.47 2298.66,2.93 312,-227.42 317.15,-350.5 456.37,-511.32 3.24,-3.75 12.42,-5.18 14.86,-14.89 2.51,-9.93 10.07,-10.22 15.48,-14.92 4.16,682.79 1.19,1367.06 0.45,2050 -0.72,681.91 186.5,1102.74 902.06,1096.27 322.96,-2.92 568.59,-109.54 717.03,-306.63 163.54,-217.17 174.48,-514.33 174.22,-837.59 -0.33,-391.6 -19.11,-1720.06 4.79,-2003.13 44.55,55.56 85.17,117.75 131.07,184.99 114.97,168.49 304.31,332.37 484.92,449.59 262.07,170.09 605.89,263.09 979.42,263.39 2578.04,2.08 2822.49,-3966.02 1780.4,-5467.87 -346.17,-498.9 -873.78,-974.62 -1780.4,-974.09 -376.64,0.21 -714.8,90.81 -989.23,255.64 -318.86,191.53 -398.97,346.36 -606.76,620.16 -27.28,-370.86 -4.25,-1761.96 -4.24,-2242.45 0,-594.29 23.13,-1332.01 -914.88,-1326.89 -938.28,5.11 -878.35,787.57 -878.35,1350.84 0,713.71 36.5,1528.61 -4.01,2229.86z"/><path d="M7737.71 9543.72c-113.78,-57.64 -785.88,-950.3 -878.61,-1068.85l-1692.28 -2141.15c-207.29,-266.07 -627.32,-877.6 -914.33,-1002.8 -331.64,-144.66 -1058.17,23.32 -1114.42,682.99 -48.14,564.42 -5.41,1331.54 -5.41,1917.84 0,1277.96 0,2555.93 0,3833.89 0,426.09 -70.06,1524.22 98.23,1823.82 279.21,497.04 927.18,539.5 1296.89,189.57 194.5,-184.11 240.22,-387.38 239.85,-719.44l-0.2 -2875.44c0,-1875.7 -148.28,-1924.33 631.99,-920.38l1268.94 1606.34c352.46,437.67 543.83,844.74 1069.49,846.66 310.11,1.13 493.75,-102.86 660.02,-321.29l1273.29 -1601.88c1102.54,-1341.99 1048.3,-1572.75 1048.3,-543.95l-0.2 3834.04c-0.35,337.07 61.7,528.51 246.73,701.02 421.33,392.81 1065,233.21 1293.22,-204.9 162.74,-312.43 91.94,-1377.82 91.94,-1814.17 0,-1277.96 0,-2555.93 0,-3833.89 0,-603.24 36.21,-1325.81 -2.57,-1914.44 -19.76,-300.04 -164.73,-482.44 -355.56,-592.1 -631.46,-362.84 -959.26,-6.1 -1265.67,392.74l-2537.69 3213.03c-85.32,111.04 -346.99,478.21 -451.95,512.74z"/><path d="M42513.97 11046.78c-105.66,-1036.8 388.91,-1955.43 1235.7,-2132.03 1018.69,-212.44 1682.8,696.77 1771.98,1579.9 189.88,1880.25 -1512.06,2753.04 -2496.05,1730.12 -249.83,-259.7 -461.28,-684 -511.63,-1177.99zm4738.75 23.96c163.86,-1956.35 -1146.83,-3359.39 -2920.32,-3510.88 -1964.35,-167.81 -3395.2,1138.43 -3549.5,2897.27 -172.35,1964.52 1155.99,3376.46 2933.17,3523.75 1951.81,161.78 3388.37,-1139.71 3536.65,-2910.14z"/><path d="M17581.3 11362.1c3.63,1627.94 -1806.09,1729.45 -2227.32,1005.12 -339.39,-583.6 90.38,-1113.52 571.5,-1254.86 587.89,-172.71 1157.64,84.45 1655.82,249.74zm33.96 1860.58c38.82,435.3 220.78,666.72 639.86,729.51 438.69,65.74 778.61,-76.97 930.21,-370.4 154.06,-298.2 100.44,-887.93 100.44,-1265.03 0,-447.29 0,-894.58 0,-1341.87 0,-858.49 43.9,-1689.88 -343.24,-2364.1 -773.87,-1347.69 -2862.15,-1294.08 -3973.32,-731.16 -275.92,139.78 -639.31,349.06 -760.01,605.8 -180.51,383.99 53.06,789.28 340.64,899.52 382.65,146.69 596.34,-134.69 970.66,-330.84 640.84,-335.83 1596.04,-469.24 1931.11,209.23 165.83,335.74 130.15,808 130.15,1215.05 -135.1,-23.53 -429.59,-175.67 -582.95,-234.79 -668.86,-257.85 -1420.21,-240.43 -2059.27,27.34 -712.96,298.73 -1374.18,897.46 -1262.4,1929.48 97.14,896.86 730.86,1531.83 1535.75,1720.91 586.64,137.81 1527.86,101.31 2030.93,-268.64 195.44,-143.73 227.68,-233.43 322.7,-372.72 39.2,-57.46 16.34,-27.41 48.74,-57.29z"/><path d="M25109.06 10454.67c42.01,-109.88 903.31,-1271.26 997.49,-1404.49 151.89,-214.85 388.59,-476.87 304.4,-865.01 -64.72,-298.36 -310.07,-520.1 -620.88,-574.8 -407.61,-71.74 -658.25,126.34 -833.19,337.66 -261.37,315.71 -1357.22,1912.82 -1500.36,2062.3l-787.19 -2.61c-63.04,-522.29 75.1,-1379.29 -45.68,-1842.83 -149.11,-572.28 -778.84,-688.39 -1221.98,-536.88 -608.27,207.98 -531.5,830.17 -531.5,1358.05l0 3762.01c-0.01,485.55 -24.92,1073.61 665.81,1198.9 605.59,109.85 1047.34,-163.83 1116.38,-707.1 55.28,-434.98 -38.73,-1524.48 20.2,-1847.22 1372.9,-69.96 1431.05,101.16 1956.16,1044.15 180.03,323.33 357.61,638.84 538.15,971.23 166.76,307.02 425.01,615.08 947.83,542.16 378.82,-52.84 740.18,-361.41 737.26,-771.15 -2.09,-294.19 -329.81,-770.32 -462.41,-1017.91 -339.05,-633.14 -732.71,-1420.34 -1280.49,-1706.46z"/><path d="M30853.28 7559.53c-1333.86,121.12 -2129.87,635.6 -2645.99,1483.28 -581.76,955.51 -546.29,2353.39 -39.26,3352.88 412.97,814.07 1332.95,1466.15 2570.63,1576.31 634.18,56.46 1242.72,-16.99 1766.2,-247.95 1457.14,-642.87 587.42,-1690.72 -3.64,-1538.27 -239.62,61.8 -414.12,242.07 -712.57,320.35 -616.95,161.83 -1235.93,-16.6 -1643.75,-314.64 -818.52,-598.17 -943.5,-2118.38 -16.51,-2857.43 468.14,-373.23 1387.79,-516.04 2007.25,-187.9 117.39,62.19 215.61,140.14 342.96,184.03 347.38,119.73 609.71,-58.1 728.08,-247.92 665.45,-1067.17 -1262.22,-1621.83 -2353.4,-1522.74z"/><path d="M39802.54 8818.34c316.39,-1360.81 -3986.53,-2178.33 -5239.92,470.72 -496.56,1049.44 -348.5,2441.1 219.32,3320.53 895.16,1386.42 3072.17,1774.55 4449.63,988.98 219.23,-125.03 431.9,-263.63 508.34,-520.96 156.74,-527.77 -334.59,-1166.92 -996.24,-781.78 -247.66,144.17 -441.98,231.57 -768.64,261.63 -639.63,58.84 -1239.36,-209.34 -1532.56,-530 -791.59,-865.75 -562.12,-2342.43 391.97,-2839.16 471.53,-245.49 1196.29,-320.39 1710.42,-78.56 218.1,102.58 442.68,311.87 758.11,246.99 262.56,-54 438.76,-276.86 499.57,-538.39z"/><path d="M62543.88 9090.97c555.44,-145.74 1845.53,274.57 2128.74,-385.3 84.06,-195.89 79.93,-499.19 -14.25,-694.92 -203.19,-422.27 -792.72,-337.13 -1335.71,-337.13 -1110.1,0 -2220.2,0 -3330.31,0 -527.26,0 -1120.73,-77.45 -1342.41,329.42 -105.98,194.5 -112.03,509.92 -23.06,721.23 258.94,615.04 1436.02,230.82 2122.76,363.51 4.92,964.04 0.32,1929.33 0.32,2893.51 0,943.76 -208.51,1975.17 895.85,1986.23 476.1,4.78 766.1,-196.03 863.12,-593.32 77.64,-317.89 31.95,-3779.29 34.95,-4283.23z"/></svg></span>
+    </a>
+    <div class="us-rail__group">
+      <a class="us-ri" href="#home" data-nav="home" data-tip="Главная" aria-label="Главная" aria-current="page"><i class="ms-i ms-i--house" aria-hidden="true"></i><span class="us-ri__label">Главная</span></a>
+      <a class="us-ri" href="#article" data-nav="article" data-tip="База знаний" aria-label="База знаний"><i class="ms-i ms-i--book-open" aria-hidden="true"></i><span class="us-ri__label">База знаний</span></a>
+      <a class="us-ri" href="#helpdesk" data-nav="helpdesk" data-tip="Поддержка" aria-label="Поддержка"><i class="ms-i ms-i--message-square" aria-hidden="true"></i><span class="us-ri__label">Поддержка</span></a>
+      <a class="us-ri" href="#routes" data-nav="routes" data-tip="Администрирование" aria-label="Администрирование"><i class="ms-i ms-i--settings" aria-hidden="true"></i><span class="us-ri__label">Администрирование</span></a>
+    </div>
+    <div class="us-rail__spacer"></div>
+    <div class="us-rail__group">
+      <button class="us-ri" type="button" data-tip="Уведомления" aria-label="Уведомления: есть непрочитанные"><i class="ms-i ms-i--bell" aria-hidden="true"></i><span class="us-ri__label">Уведомления</span><span class="ms-dot" aria-hidden="true"></span></button>
+      <button class="us-ri" type="button" data-theme-toggle data-tip="Тёмная тема" aria-label="Переключить тему"><i class="ms-i ms-i--moon" aria-hidden="true"></i><span class="us-ri__label">Тёмная тема</span></button>
+      <button class="us-ri" type="button" id="rail-profile-btn" data-tip="Гусева Анна Игоревна" aria-label="Профиль: Гусева Анна Игоревна"><span class="ms-avatar" id="rail-avatar">ГА</span><span class="us-ri__label" id="rail-user-name">Гусева Анна Игоревна</span></button>
+      <button class="us-ri us-rail__fold" type="button" id="rail-toggle" data-tip="Развернуть меню  ·  ]" aria-label="Развернуть меню" aria-expanded="false"><i class="ms-i ms-i--chevrons-right" aria-hidden="true"></i><span class="us-ri__label">Свернуть меню</span></button>
+    </div>
+    <div class="us-hatch" aria-hidden="true"></div>
+  </nav>
+
+  <!-- ===== Контекстная колонка (дерево БЗ или меню настроек) ===== -->
+  <aside class="us-col" id="ctx-kb" aria-label="База знаний" hidden>
+    <div class="us-col__title">
+      <span>База знаний</span>
+      <span class="us-col__tools">
+        <button class="us-ib" type="button" data-tip="Поиск  ·  Ctrl K" data-tip-pos="below" aria-label="Поиск по базе знаний"><i class="ms-i ms-i--search" aria-hidden="true"></i></button>
+        <button class="us-ib" type="button" data-tip="Структура, метки, доступ" data-tip-pos="below-end" aria-label="Ещё"><i class="ms-i ms-i--ellipsis" aria-hidden="true"></i></button>
+      </span>
+    </div>
+    <div class="us-col__body">
+      <ul class="us-col__links">
+        <li><a class="us-tree__row" href="#article" data-nav="article"><i class="ms-i ms-i--list" aria-hidden="true"></i><span>Все материалы</span></a></li>
+      </ul>
+      <ul class="us-tree" role="tree" aria-label="Разделы базы знаний">
+        <li role="none">
+          <a class="us-tree__row" role="treeitem" href="#article" data-kind="section" style="--d:0" aria-expanded="true"><span class="us-tree__tw"><i class="ms-i ms-i--chevron-right ms-i--sm"></i></span><span class="us-tree__label">Установка</span></a>
+          <ul role="group">
+            <li role="none">
+              <a class="us-tree__row" role="treeitem" href="#article" data-kind="section" style="--d:1" aria-expanded="true"><span class="us-tree__tw"><i class="ms-i ms-i--chevron-right ms-i--sm"></i></span><span class="us-tree__label">Обновление 1.0</span></a>
+              <ul role="group">
+                <li role="none"><a class="us-tree__row" role="treeitem" href="#article" data-kind="article" style="--d:2" aria-current="page"><span class="us-tree__pad"></span><span class="us-tree__label">Установка обновления 1.0 на сервер</span></a></li>
+                <li role="none"><a class="us-tree__row" role="treeitem" href="#article" data-kind="article" style="--d:2"><span class="us-tree__pad"></span><span class="us-tree__label">Откат обновления</span></a></li>
+                <li role="none"><a class="us-tree__row" role="treeitem" href="#article" data-kind="article" style="--d:2"><span class="us-tree__pad"></span><span class="us-tree__label">Требования к серверу и сети</span></a></li>
+              </ul>
+            </li>
+            <li role="none"><a class="us-tree__row" role="treeitem" href="#article" data-kind="section" style="--d:1" aria-expanded="false"><span class="us-tree__tw"><i class="ms-i ms-i--chevron-right ms-i--sm"></i></span><span class="us-tree__label">Первый запуск</span></a></li>
+          </ul>
+        </li>
+        <li role="none">
+          <a class="us-tree__row" role="treeitem" href="#article" data-kind="section" style="--d:0" aria-expanded="true"><span class="us-tree__tw"><i class="ms-i ms-i--chevron-right ms-i--sm"></i></span><span class="us-tree__label">Администрирование</span></a>
+          <ul role="group">
+            <li role="none"><a class="us-tree__row" role="treeitem" href="#article" data-kind="article" style="--d:1"><span class="us-tree__pad"></span><span class="us-tree__label">Импорт пользователей из CSV</span></a></li>
+            <li role="none"><a class="us-tree__row" role="treeitem" href="#article" data-kind="article" style="--d:1"><span class="us-tree__pad"></span><span class="us-tree__label">Настройка проектов компании</span></a></li>
+            <li role="none"><a class="us-tree__row" role="treeitem" href="#article" data-kind="article" style="--d:1"><span class="us-tree__pad"></span><span class="us-tree__label">Резервное копирование данных</span></a></li>
+          </ul>
+        </li>
+        <li role="none"><a class="us-tree__row" role="treeitem" href="#article" data-kind="section" style="--d:0" aria-expanded="false"><span class="us-tree__tw"><i class="ms-i ms-i--chevron-right ms-i--sm"></i></span><span class="us-tree__label">Лицензии</span></a></li>
+        <li role="none"><a class="us-tree__row" role="treeitem" href="#article" data-kind="section" style="--d:0" aria-expanded="false"><span class="us-tree__tw"><i class="ms-i ms-i--chevron-right ms-i--sm"></i></span><span class="us-tree__label">Проекты</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <aside class="us-col" id="ctx-admin" aria-label="Настройки портала" hidden>
+    <div class="us-col__title">
+      <span>Администрирование</span>
+      <span class="us-col__tools">
+        <button class="us-ib" type="button" data-tip="Найти настройку  ·  Ctrl K" data-tip-pos="below-end" aria-label="Найти настройку"><i class="ms-i ms-i--search" aria-hidden="true"></i></button>
+      </span>
+    </div>
+    <div class="us-col__body">
+      <ul class="us-col__list"><li><a class="us-tree__row" href="#routes"><span>Обзор</span></a></li></ul>
+      <div class="us-col__group">Люди и компании</div>
+      <ul class="us-col__list">
+        <li><a class="us-tree__row" href="#routes"><i class="ms-i ms-i--building-2"></i><span>Компании</span></a></li>
+        <li><a class="us-tree__row" href="#routes"><i class="ms-i ms-i--users"></i><span>Пользователи</span></a></li>
+        <li><a class="us-tree__row" href="#routes"><i class="ms-i ms-i--funnel"></i><span>Типы компаний</span></a></li>
+      </ul>
+      <div class="us-col__group">Доступ</div>
+      <ul class="us-col__list">
+        <li><a class="us-tree__row" href="#routes"><i class="ms-i ms-i--key-round"></i><span>Срок доступа</span></a></li>
+        <li><a class="us-tree__row" href="#routes"><i class="ms-i ms-i--shield-check"></i><span>Регистрация и допуск</span></a></li>
+      </ul>
+      <div class="us-col__group">Поддержка</div>
+      <ul class="us-col__list">
+        <li><a class="us-tree__row" href="#routes" aria-current="page"><i class="ms-i ms-i--network"></i><span>Настройка Helpdesk</span></a></li>
+      </ul>
+      <div class="us-col__group">Система</div>
+      <ul class="us-col__list">
+        <li><a class="us-tree__row" href="#routes"><i class="ms-i ms-i--mail"></i><span>Почта</span></a></li>
+        <li><a class="us-tree__row" href="#routes"><i class="ms-i ms-i--history"></i><span>Журнал действий</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ===== Основная область страницы ===== -->
+  <div class="us-page">
+    <header class="us-bar">
+      <button class="us-ib" type="button" id="ctx-toggle" data-toggle data-tip="Свернуть панель  ·  [" data-tip-pos="below" aria-label="Свернуть панель" aria-expanded="true"><i class="ms-i ms-i--panel-left-close" aria-hidden="true"></i></button>
+      <nav class="us-bar__crumbs" id="bar-crumbs" aria-label="Путь"><span aria-current="page">Главная</span></nav>
+      <div class="us-bar__tools" id="bar-tools">
+        <button class="us-ib" type="button" data-tip="Поиск  ·  Ctrl K" data-tip-pos="below-end" aria-label="Поиск по базе знаний"><i class="ms-i ms-i--search" aria-hidden="true"></i></button>
+      </div>
+    </header>
+
+    <main class="us-body" id="main-scroll">
+
+      <!-- ===============================================================
+           ЭКРАН 1: ГЛАВНАЯ КЛИЕНТА (ClientHome.tsx / ScreenClientHome)
+           =============================================================== -->
+      <section class="app-screen" id="screen-home" data-screen="home">
+        <div class="us-pg">
+          <div class="home-hero">
+            <header class="us-head">
+              <div class="us-head__main">
+                <div class="us-head__row"><h1>Здравствуйте, Анна Игоревна</h1></div>
+                <p class="us-head__sub">ООО «Северный ветер» · ваши обращения и материалы базы знаний</p>
+              </div>
+              <div class="us-head__actions">
+                <button class="ms-btn ms-btn--primary" type="button" data-nav="helpdesk"><i class="ms-i ms-i--plus ms-i--sm" aria-hidden="true"></i>Новое обращение</button>
+              </div>
+            </header>
+
+            <div class="home-search-wrap">
+              <div class="us-toolbar" style="margin-top:0">
+                <div class="us-search">
+                  <i class="ms-i ms-i--search" aria-hidden="true"></i>
+                  <input class="ms-input" id="home-search-input" type="search" placeholder="Что вы хотите найти в базе знаний?" aria-label="Поиск по базе знаний">
+                </div>
+                <button class="ms-btn ms-btn--primary home-search-btn" id="home-search-go" type="button">Найти</button>
+                <div class="vt-mode-pill" id="vt-mode-pill" data-mode="search" role="group" aria-label="Режим поиска">
+                  <div class="vt-mode-pill__thumb" aria-hidden="true"></div>
+                  <button type="button" data-search-mode="search" aria-pressed="true"><i class="ms-i ms-i--search ms-i--sm"></i>Поиск</button>
+                  <button type="button" data-search-mode="ai" aria-pressed="false"><i class="ms-i ms-i--sparkles ms-i--sm"></i>ИИ-помощник</button>
+                </div>
+              </div>
+            </div>
+            <div class="home-search-meta">
+              <div class="us-subs">
+                <span class="ms-muted">Например:</span>
+                <a href="#article" data-example="Лицензирование">Лицензирование</a>
+                <a href="#article" data-example="Обновление 1.0">Обновление</a>
+                <a href="#article" data-example="Проекты">Проекты</a>
+              </div>
+              <button class="home-ai-link" id="home-ai-btn" type="button">
+                <i class="ms-i ms-i--sparkles ms-i--sm" aria-hidden="true"></i>
+                Задать вопрос ИИ-помощнику
+              </button>
+            </div>
+          </div>
+
+          <!-- Панель ответа ИИ-помощника (открывается при клике или в режиме ИИ) -->
+          <div class="ai-drawer" id="home-ai-drawer" hidden>
+            <div class="ai-drawer__head">
+              <i class="ms-i ms-i--sparkles" aria-hidden="true"></i>
+              <span>ИИ-помощник по базе знаний</span>
+              <button class="us-ib us-ib--sm ai-drawer__close" id="home-ai-close" type="button" aria-label="Закрыть"><i class="ms-i ms-i--x ms-i--sm"></i></button>
+            </div>
+            <div class="ai-drawer__q" id="home-ai-q">Как безопасно обновить сервер до версии 1.0?</div>
+            <p class="ai-drawer__ans">Остановите службы <code>maxsoft</code>, соберите резервную копию каталога <code>/var/lib/maxsoft</code> и запустите установщик с флагом <code>--upgrade</code>. Весь процесс занимает около 15 минут; после запуска проверьте версию командой <code>maxsoft --version</code>.</p>
+            <div class="ai-drawer__refs">
+              <span>Источники:</span>
+              <a href="#article" data-nav="article">Установка обновления 1.0 на сервер</a>
+              <span>·</span>
+              <a href="#article" data-nav="article">Откат обновления</a>
+            </div>
+          </div>
+
+          <!-- Карточки разделов (видны в Среде и Витрине; в Контуре скрыты — там список справа) -->
+          <div class="home-sections-cards" aria-label="Разделы базы знаний">
+            <a class="sec-card" href="#article" data-nav="article" data-tone="blue">
+              <span class="sec-card__ico"><i class="ms-i ms-i--download"></i></span>
+              <div><div class="sec-card__name">Установка и обновление</div><div class="sec-card__meta">5 материалов · сервер и запуск</div></div>
+            </a>
+            <a class="sec-card" href="#article" data-nav="article" data-tone="teal">
+              <span class="sec-card__ico"><i class="ms-i ms-i--file-text"></i></span>
+              <div><div class="sec-card__name">МаксУчёт</div><div class="sec-card__meta">4 материала · контрагенты и учёт</div></div>
+            </a>
+            <a class="sec-card" href="#article" data-nav="article" data-tone="violet">
+              <span class="sec-card__ico"><i class="ms-i ms-i--layers"></i></span>
+              <div><div class="sec-card__name">МаксСклад</div><div class="sec-card__meta">3 материала · остатки и импорт</div></div>
+            </a>
+            <a class="sec-card" href="#article" data-nav="article" data-tone="amber">
+              <span class="sec-card__ico"><i class="ms-i ms-i--printer"></i></span>
+              <div><div class="sec-card__name">МаксКасса</div><div class="sec-card__meta">2 материала · кассовые аппараты</div></div>
+            </a>
+            <a class="sec-card" href="#article" data-nav="article" data-tone="emerald">
+              <span class="sec-card__ico"><i class="ms-i ms-i--shield-check"></i></span>
+              <div><div class="sec-card__name">Администрирование</div><div class="sec-card__meta">1 материал · роли и доступ</div></div>
+            </a>
+            <a class="sec-card" href="#article" data-nav="article" data-tone="indigo">
+              <span class="sec-card__ico"><i class="ms-i ms-i--key-round"></i></span>
+              <div><div class="sec-card__name">Лицензирование</div><div class="sec-card__meta">1 материал · продление доступа</div></div>
+            </a>
+          </div>
+
+          <div class="us-cols">
+            <div>
+              <section class="us-group us-group--first">
+                <div class="us-group__head"><h2>Мои обращения</h2><a href="#helpdesk" data-nav="helpdesk">Все обращения</a></div>
+                <ul class="us-list">
+                  <li>
+                    <a class="us-row" href="#helpdesk" data-open-ticket="2184">
+                      <div class="us-row__t">Не проходит проверка контрагента в МаксУчёт 2.4</div>
+                      <div class="us-row__m">№ 2184 · сегодня, 10:42</div>
+                      <div class="us-row__side"><span class="ms-status ms-status--working"><i class="ms-i ms-i--play ms-i--sm"></i>В работе</span></div>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="us-row" href="#helpdesk" data-open-ticket="2179">
+                      <div class="us-row__t">Остатки из Excel загрузились с ошибкой в МаксСклад</div>
+                      <div class="us-row__m">№ 2179 · вчера, 18:05</div>
+                      <div class="us-row__side"><span class="ms-status ms-status--waiting"><i class="ms-i ms-i--hourglass ms-i--sm"></i>Ждём ответа клиента</span></div>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="us-row" href="#helpdesk" data-open-ticket="2160">
+                      <div class="us-row__t">Как добавить второго кассира</div>
+                      <div class="us-row__m">№ 2160 · 12 окт</div>
+                      <div class="us-row__side"><span class="ms-status ms-status--closed"><i class="ms-i ms-i--check ms-i--sm"></i>Закрыто</span></div>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="us-group">
+                <div class="us-group__head"><h2>Новое в базе знаний</h2><a href="#article" data-nav="article">Вся база знаний</a></div>
+                <ul class="us-list">
+                  <li><a class="us-row" href="#article" data-nav="article"><div class="us-row__t">Установка обновления 1.0 на сервер</div><div class="us-row__m">Установка и обновление · обновлено 17 октября</div></a></li>
+                  <li><a class="us-row" href="#article" data-nav="article"><div class="us-row__t">Регламент эскалации обращений</div><div class="us-row__m">Лицензирование и поддержка · обновлено 17 октября</div></a></li>
+                  <li><a class="us-row" href="#article" data-nav="article"><div class="us-row__t">Как продлить лицензию</div><div class="us-row__m">Лицензирование и поддержка · обновлено 17 октября</div></a></li>
+                  <li><a class="us-row" href="#article" data-nav="article"><div class="us-row__t">Подключение кассового аппарата к МаксКасса</div><div class="us-row__m">МаксКасса · обновлено 16 октября</div></a></li>
+                  <li><a class="us-row" href="#article" data-nav="article"><div class="us-row__t">Что делать, если не проходит проверка контрагента</div><div class="us-row__m">МаксУчёт · обновлено 14 октября</div></a></li>
+                </ul>
+              </section>
+            </div>
+
+            <aside class="us-cols__aside" aria-label="Доступ и разделы">
+              <section class="us-group us-group--first">
+                <div class="us-group__head"><h2>Доступ к материалам</h2></div>
+                <dl class="us-facts us-facts--col">
+                  <div><dt>Срок доступа</dt><dd>до 31 декабря 2026</dd></div>
+                  <div><dt>Доступно материалов</dt><dd>16 из 19</dd></div>
+                </dl>
+                <p class="ms-small ms-muted" style="margin:8px 0 0">Поддержка остаётся доступной после окончания срока.</p>
+              </section>
+
+              <section class="us-group home-aside-sections">
+                <div class="us-group__head"><h2>Разделы</h2></div>
+                <ul class="us-list" style="margin-top:0">
+                  <li><a class="us-row" href="#article" data-nav="article" style="padding:8px"><div class="us-row__t" style="font-weight:500">Установка и обновление</div><div class="us-row__side" style="grid-row:1"><span class="ms-count">5</span></div></a></li>
+                  <li><a class="us-row" href="#article" data-nav="article" style="padding:8px"><div class="us-row__t" style="font-weight:500">МаксУчёт</div><div class="us-row__side" style="grid-row:1"><span class="ms-count">4</span></div></a></li>
+                  <li><a class="us-row" href="#article" data-nav="article" style="padding:8px"><div class="us-row__t" style="font-weight:500">МаксСклад</div><div class="us-row__side" style="grid-row:1"><span class="ms-count">3</span></div></a></li>
+                  <li><a class="us-row" href="#article" data-nav="article" style="padding:8px"><div class="us-row__t" style="font-weight:500">МаксКасса</div><div class="us-row__side" style="grid-row:1"><span class="ms-count">2</span></div></a></li>
+                  <li><a class="us-row" href="#article" data-nav="article" style="padding:8px"><div class="us-row__t" style="font-weight:500">Администрирование и безопасность</div><div class="us-row__side" style="grid-row:1"><span class="ms-count">1</span></div></a></li>
+                  <li><a class="us-row" href="#article" data-nav="article" style="padding:8px"><div class="us-row__t" style="font-weight:500">Лицензирование и поддержка</div><div class="us-row__side" style="grid-row:1"><span class="ms-count">1</span></div></a></li>
+                </ul>
+              </section>
+
+              <section class="us-group">
+                <div class="us-group__head"><h2>Не нашли ответ?</h2></div>
+                <p class="ms-muted" style="margin:0 0 10px">Команда поддержки поможет. Опишите проблему, мы вернёмся с ответом.</p>
+                <button class="ms-btn ms-btn--secondary" type="button" data-nav="helpdesk"><i class="ms-i ms-i--message-square ms-i--sm"></i>Создать обращение</button>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           ЭКРАН 2: БАЗА ЗНАНИЙ — СТАТЬЯ СО ВСЕМИ ЭЛЕМЕНТАМИ (ScreenArticle)
+           =============================================================== -->
+      <section class="app-screen" id="screen-article" data-screen="article" hidden>
+        <div class="vt-progress" aria-hidden="true"><div class="vt-progress__bar" id="read-progress"></div></div>
+        <article class="us-doc" data-toc="open">
+          <div class="us-doc__main">
+            <div class="us-doc__head">
+              <h1 class="us-doc__title">Установка обновления 1.0 на сервер</h1>
+              <div class="us-doc__meta">Обновлено 14 октября 2026, 03:23 · Редакция Максофт · чтение 6 минут</div>
+            </div>
+            <div class="us-doc__tags">
+              <span class="ms-tag">сервер</span>
+              <span class="ms-tag">обновление</span>
+              <span class="ms-tag">инструкция</span>
+            </div>
+
+            <div class="ms-prose">
+              <p class="ms-lead" style="margin-bottom:16px">Перед обновлением сделайте резервную копию и проверьте, что на сервере достаточно места. Обновление занимает около 15 минут.</p>
+
+              <h2 id="sec-req">Требования</h2>
+              <p>Проверьте, что сервер удовлетворяет минимальным требованиям. Для компаний свыше 200 пользователей берите рекомендуемые.</p>
+              <table>
+                <thead><tr><th>Компонент</th><th>Минимум</th><th>Рекомендуется</th></tr></thead>
+                <tbody>
+                  <tr><td>Процессор</td><td>4 ядра</td><td>8 ядер</td></tr>
+                  <tr><td>Память</td><td>8 ГБ</td><td>16 ГБ</td></tr>
+                  <tr><td>Диск</td><td>50 ГБ</td><td>200 ГБ SSD</td></tr>
+                </tbody>
+              </table>
+
+              <h2 id="sec-prep">Подготовка</h2>
+              <p>Остановите службы приложения и убедитесь, что в системе нет активных сеансов. Затем создайте копию каталога данных:</p>
+              <div class="ms-code">
+                <div class="ms-code__bar"><span>bash</span><span class="ms-small ms-muted">выполнить от root</span></div>
+                <pre>sudo systemctl stop maxsoft
+tar -czf /backup/maxsoft-$(date +%F).tar.gz /var/lib/maxsoft
+sudo ./install-1.0.sh --upgrade</pre>
+              </div>
+              <div class="ms-alert ms-alert--warning" style="margin:0 0 18px">
+                <i class="ms-i ms-i--triangle-alert" aria-hidden="true"></i>
+                <div><b>Не пропускайте резервную копию.</b> Откат после обновления возможен только из копии.</div>
+              </div>
+
+              <h2 id="sec-inst">Установка — видеоинструкция</h2>
+              <p>Запустите установщик и следуйте подсказкам. Ниже короткое видео, где показан весь порядок действий на сервере.</p>
+
+              <div class="ms-video" id="article-video" role="group" aria-label="Видео: установка обновления за 3 минуты">
+                <div class="ms-video__screen" id="video-screen">
+                  <img class="ms-video__poster" src="./assets/video-poster.png" alt="Кадр видео: установка обновления 1.0 на сервер">
+                  <div class="ms-video__overlay">
+                    <span class="ms-video__big" id="video-big-play"><i class="ms-i ms-i--play" aria-hidden="true"></i></span>
+                  </div>
+                  <div class="ms-video__live-hud">
+                    <span id="video-hud-step">Этап 3/4 · Перезапуск служб и прогрев индекса базы знаний</span>
+                    <span class="ms-mono" id="video-hud-pct">01:45</span>
+                  </div>
+                </div>
+                <div class="ms-video__bar">
+                  <button class="ms-btn ms-btn--ghost ms-btn--sm ms-btn--icon" id="video-play-btn" type="button" aria-label="Воспроизвести"><i class="ms-i ms-i--play ms-i--sm"></i></button>
+                  <span class="ms-small ms-muted ms-num" id="video-time">1:12 / 3:08</span>
+                  <span class="ms-video__track" id="video-track" role="slider" aria-label="Перемотка" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" style="--vp:38%">
+                    <span class="ms-video__fill"></span>
+                    <span class="ms-video__knob"></span>
+                  </span>
+                  <button class="ms-btn ms-btn--ghost ms-btn--sm ms-btn--icon" type="button" aria-label="Звук"><i class="ms-i ms-i--volume-2 ms-i--sm"></i></button>
+                  <button class="ms-btn ms-btn--ghost ms-btn--sm ms-btn--icon" type="button" aria-label="На весь экран"><i class="ms-i ms-i--maximize-2 ms-i--sm"></i></button>
+                </div>
+              </div>
+
+              <figure class="ms-fig">
+                <div class="ms-fig__frame" id="article-figure" role="button" tabindex="0" aria-label="Открыть рисунок в окне просмотра">
+                  <img src="./assets/installer-step2.png" alt="Окно мастера обновления Максофт Сервер 1.0 — выбор каталога данных">
+                  <span class="ms-fig__zoom-hint"><i class="ms-i ms-i--zoom-in ms-i--sm"></i>Увеличить</span>
+                </div>
+                <figcaption>Рисунок 1. Выбор каталога данных в мастере обновления. Если каталог не пустой, установщик проверит резервную копию.</figcaption>
+              </figure>
+
+              <h2 id="sec-chk">Проверка после запуска</h2>
+              <p>После завершения проверьте версию командой <code>maxsoft --version</code>. Должно быть <code>1.0.0</code>.</p>
+              <ol>
+                <li>Откройте веб-интерфейс и убедитесь, что страница входа загружается без ошибок.</li>
+                <li>Войдите под администратором портала и проверьте список активных компаний.</li>
+                <li>Откройте раздел «О программе» и сверьте номер сборки и состояние служб.</li>
+              </ol>
+            </div>
+
+            <section class="us-doc__after" aria-labelledby="sec-files">
+              <h2 id="sec-files">Файлы к статье</h2>
+              <ul class="us-files">
+                <li>
+                  <span class="ms-file__type ms-file__type--pdf">PDF</span>
+                  <div style="min-width:0"><div class="ms-file__name">Руководство администратора.pdf</div><div class="ms-small ms-muted">2,4 МБ · 48 страниц</div></div>
+                  <span class="ms-row">
+                    <button class="ms-btn ms-btn--secondary ms-btn--sm" type="button"><i class="ms-i ms-i--eye ms-i--sm"></i>Открыть</button>
+                    <button class="ms-btn ms-btn--ghost ms-btn--sm" type="button"><i class="ms-i ms-i--download ms-i--sm"></i>Скачать</button>
+                  </span>
+                </li>
+                <li>
+                  <span class="ms-file__type">DOCX</span>
+                  <div style="min-width:0"><div class="ms-file__name">Чек-лист обновления.docx</div><div class="ms-small ms-muted">86 КБ</div></div>
+                  <span class="ms-row">
+                    <button class="ms-btn ms-btn--secondary ms-btn--sm" type="button"><i class="ms-i ms-i--eye ms-i--sm"></i>Открыть</button>
+                    <button class="ms-btn ms-btn--ghost ms-btn--sm" type="button"><i class="ms-i ms-i--download ms-i--sm"></i>Скачать</button>
+                  </span>
+                </li>
+              </ul>
+            </section>
+
+            <div class="us-helpful" id="article-helpful">
+              <span><b>Статья помогла?</b> <span class="ms-small ms-muted" id="helpful-note">Ответ виден только поддержке.</span></span>
+              <span class="ms-row">
+                <button class="ms-btn ms-btn--secondary ms-btn--sm" data-helpful="yes" type="button"><i class="ms-i ms-i--thumbs-up ms-i--sm"></i>Да</button>
+                <button class="ms-btn ms-btn--secondary ms-btn--sm" data-helpful="no" type="button"><i class="ms-i ms-i--thumbs-down ms-i--sm"></i>Нет</button>
+              </span>
+            </div>
+
+            <div class="us-pager">
+              <a class="ms-btn ms-btn--ghost" href="#article"><i class="ms-i ms-i--arrow-left ms-i--sm"></i>Требования к серверу и сети</a>
+              <a class="ms-btn ms-btn--ghost" href="#article">Откат обновления<i class="ms-i ms-i--arrow-right ms-i--sm"></i></a>
+            </div>
+          </div>
+
+          <nav class="us-toc" aria-label="Содержание статьи" data-state="open">
+            <div class="us-toc__head"><span>Содержание</span></div>
+            <ol class="us-toc__list" id="article-toc">
+              <li><a href="#sec-req" data-toc-target="sec-req" aria-current="location">Требования</a></li>
+              <li><a href="#sec-prep" data-toc-target="sec-prep">Подготовка</a></li>
+              <li><a href="#sec-inst" data-toc-target="sec-inst">Установка и видео</a></li>
+              <li><a href="#sec-chk" data-toc-target="sec-chk">Проверка</a></li>
+              <li><a href="#sec-files" data-toc-target="sec-files">Файлы к статье</a></li>
+            </ol>
+          </nav>
+        </article>
+      </section>
+
+      <!-- ===============================================================
+           ЭКРАН 3: HELPDESK — ОЧЕРЕДЬ (ТАБЛИЦА / КАНБАН) + КАРТОЧКА ОБРАЩЕНИЯ
+           =============================================================== -->
+      <section class="app-screen" id="screen-helpdesk" data-screen="helpdesk" hidden>
+        <!-- Подэкран 3А: Очередь обращений -->
+        <div class="us-pg" id="hd-queue-view">
+          <header class="us-head">
+            <div class="us-head__main">
+              <div class="us-head__row"><h1>Обращения</h1></div>
+              <p class="us-head__sub">Выберите обращение, чтобы открыть переписку и статус.</p>
+            </div>
+            <div class="us-head__actions">
+              <button class="ms-btn ms-btn--primary" type="button" data-open-ticket="2184"><i class="ms-i ms-i--plus ms-i--sm"></i>Новое обращение</button>
+            </div>
+          </header>
+
+          <div class="ms-tabs" role="tablist" aria-label="Представления" id="hd-tabs">
+            <button class="ms-tab" role="tab" data-tab="all" aria-selected="false">Все <span class="ms-count">7</span></button>
+            <button class="ms-tab" role="tab" data-tab="mine" aria-selected="true">Мои открытые <span class="ms-count">4</span></button>
+            <button class="ms-tab" role="tab" data-tab="unassigned" aria-selected="false">Не назначены <span class="ms-count">2</span></button>
+            <button class="ms-tab" role="tab" data-tab="waiting" aria-selected="false">Ждут клиента <span class="ms-count">1</span></button>
+            <button class="ms-tab" role="tab" data-tab="review" aria-selected="false">Проверка решения <span class="ms-count">1</span></button>
+          </div>
+
+          <div class="us-toolbar">
+            <div class="us-search">
+              <i class="ms-i ms-i--search"></i>
+              <input class="ms-input" id="hd-search" type="search" placeholder="Тема, компания или номер">
+            </div>
+            <select class="ms-select" style="width:155px" aria-label="Статус"><option>Статус: все</option><option>Новое</option><option>В работе</option><option>Ждём ответа</option></select>
+            <select class="ms-select" style="width:180px" aria-label="Компания"><option>Компания: все</option><option>ООО «Северный ветер»</option><option>АО «Прогресс-Фарм»</option></select>
+            <span class="ms-grow" style="flex:1"></span>
+            <select class="ms-select" id="hd-groupby" style="width:170px" aria-label="Группировка" hidden><option>Группировка: Статус</option><option>Группировка: Компания</option></select>
+            <div class="ms-seg" role="group" aria-label="Вид очереди" id="hd-view-switch">
+              <button type="button" data-hd-mode="table" aria-pressed="true"><i class="ms-i ms-i--table ms-i--sm"></i>Таблица</button>
+              <button type="button" data-hd-mode="kanban" aria-pressed="false"><i class="ms-i ms-i--kanban ms-i--sm"></i>Канбан</button>
+            </div>
+          </div>
+
+          <!-- Табличный вид -->
+          <div id="hd-table-pane" class="hd-table-card" style="margin-top:12px">
+            <table class="us-table" data-density="regular">
+              <thead>
+                <tr><th>№</th><th>Тема</th><th>Компания</th><th>Статус</th><th>Ответственный</th><th>Последнее действие</th></tr>
+              </thead>
+              <tbody id="hd-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Канбан (реальная функция v3.6) -->
+          <div id="hd-kanban-pane" class="queue-kanban" hidden></div>
+        </div>
+
+        <!-- Подэкран 3Б: Карточка обращения № 2184 -->
+        <div class="us-pg" id="hd-detail-view" hidden>
+          <div class="ticket-hero">
+            <header class="us-head" style="margin-bottom:0">
+              <div class="us-head__main">
+                <div class="us-head__row">
+                  <button class="ms-btn ms-btn--secondary ms-btn--sm" id="hd-back-btn" type="button"><i class="ms-i ms-i--arrow-left ms-i--sm"></i>К очереди</button>
+                  <h1 id="td-title">Не проходит проверка контрагента в МаксУчёт 2.4</h1>
+                  <div class="status-picker" id="td-status-picker">
+                    <button class="ticket-status-trigger ms-status--working" id="td-status-trigger" type="button" aria-expanded="false">
+                      <i class="ms-i ms-i--play ms-i--sm" id="td-status-icon"></i>
+                      <span id="td-status-label">В работе</span>
+                      <i class="ms-i ms-i--chevron-down ms-i--sm"></i>
+                    </button>
+                    <div class="ticket-status-menu" id="td-status-menu" hidden>
+                      <button type="button" data-set-status="working"><span class="ms-status ms-status--working"><i class="ms-i ms-i--play ms-i--sm"></i>В работе</span></button>
+                      <button type="button" data-set-status="waiting"><span class="ms-status ms-status--waiting"><i class="ms-i ms-i--hourglass ms-i--sm"></i>Ждём ответа клиента</span></button>
+                      <button type="button" data-set-status="review"><span class="ms-status ms-status--review"><i class="ms-i ms-i--list-checks ms-i--sm"></i>Проверка решения</span></button>
+                      <button type="button" data-set-status="closed"><span class="ms-status ms-status--closed"><i class="ms-i ms-i--check ms-i--sm"></i>Закрыто</span></button>
+                    </div>
+                  </div>
+                </div>
+                <p class="us-head__sub" id="td-meta">№ 2184 · создано 17 октября 2026, 10:12 · ООО «Северный ветер»</p>
+              </div>
+            </header>
+          </div>
+
+          <div class="us-cols" style="margin-top:16px">
+            <div>
+              <section class="us-group us-group--first">
+                <div class="us-group__head"><h2>Переписка</h2></div>
+                <ul class="us-thread" id="td-thread">
+                  <li class="us-msg" data-role="client">
+                    <span class="ms-avatar">ГА</span>
+                    <div>
+                      <div class="us-msg__meta"><b>Гусева Анна Игоревна</b><span>ООО «Северный ветер»</span><span>17 октября, 10:12</span></div>
+                      <p>После обновления до 2.4 при проверке контрагента выходит ошибка «Сервис недоступен». Раньше всё работало. Приложила снимок экрана.</p>
+                      <div class="msg-att"><i class="ms-i ms-i--paperclip ms-i--sm" aria-hidden="true"></i><span>Скриншот_ошибки_2.4.png</span><span class="ms-muted">142 КБ</span></div>
+                    </div>
+                  </li>
+                  <li class="us-msg" data-role="staff">
+                    <span class="ms-avatar ms-avatar--staff">ЛМ</span>
+                    <div>
+                      <div class="us-msg__meta"><b>Поддержка Максофт</b><span>Лебедева М. О.</span><span>17 октября, 10:42</span></div>
+                      <p>Добрый день! По снимку и параметрам (Windows 11) сервис проверки блокируется локальным сетевым экраном. Откройте, пожалуйста, исходящий порт 443 для адреса сервиса проверки — если не поможет, подключусь удалённо.</p>
+                    </div>
+                  </li>
+                </ul>
+
+                <div class="us-compose">
+                  <div class="us-compose__box">
+                    <div class="us-compose__tools">
+                      <button class="us-ib us-ib--sm" type="button" aria-label="Жирный"><i class="ms-i ms-i--bold ms-i--sm"></i></button>
+                      <button class="us-ib us-ib--sm" type="button" aria-label="Курсив"><i class="ms-i ms-i--italic ms-i--sm"></i></button>
+                      <button class="us-ib us-ib--sm" type="button" aria-label="Список"><i class="ms-i ms-i--list ms-i--sm"></i></button>
+                    </div>
+                    <textarea class="us-compose__area" id="td-reply-input" placeholder="Напишите ответ..."></textarea>
+                    <div class="us-compose__foot">
+                      <button class="ms-btn ms-btn--ghost ms-btn--sm" type="button"><i class="ms-i ms-i--paperclip ms-i--sm"></i>Прикрепить файл</button>
+                      <span class="ms-small ms-muted ms-grow">Ваш ответ увидит поддержка Максофт</span>
+                      <button class="ms-btn ms-btn--primary" id="td-reply-send" type="button"><i class="ms-i ms-i--send ms-i--sm"></i>Отправить ответ</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <aside class="us-cols__aside">
+              <section class="us-group us-group--first">
+                <div class="us-group__head"><h2>Что дальше</h2></div>
+                <ol class="ms-steps" id="td-steps">
+                  <li data-stage="new" data-state="done"><span class="n">1</span><div><b>Создано</b><span class="ms-small ms-muted">17 октября, 10:12</span></div></li>
+                  <li data-stage="approval" data-state="done"><span class="n">2</span><div><b>Согласовано администратором</b><span class="ms-small ms-muted">Назарова И. В., 10:20</span></div></li>
+                  <li data-stage="working" data-state="current"><span class="n">3</span><div><b>В работе у поддержки</b><span class="ms-small ms-muted">Ответ инженера получен</span></div></li>
+                  <li data-stage="review" data-state="todo"><span class="n">4</span><div><b>Проверка решения</b><span class="ms-small ms-muted">Подтвердите, что проблема решена</span></div></li>
+                  <li data-stage="closed" data-state="todo"><span class="n">5</span><div><b>Закрыто</b></div></li>
+                </ol>
+              </section>
+
+              <section class="us-group">
+                <div class="us-group__head"><h2>Об обращении</h2></div>
+                <dl class="us-facts us-facts--col">
+                  <div><dt>Компания</dt><dd>ООО «Северный ветер»</dd></div>
+                  <div><dt>Автор</dt><dd>Гусева А. И.</dd></div>
+                  <div><dt>ПО и версия</dt><dd>МаксУчёт 2.4</dd></div>
+                  <div><dt>Операционная система</dt><dd>Windows 11</dd></div>
+                </dl>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           ЭКРАН 4: НАСТРОЙКИ — ДОСКА НАСТРОЙКИ МАРШРУТОВ (RouteBuilderPage)
+           =============================================================== -->
+      <section class="app-screen" id="screen-routes" data-screen="routes" hidden>
+        <div class="us-pg">
+          <header class="us-head">
+            <div class="us-head__main">
+              <div class="us-head__row"><h1>Настройка Helpdesk</h1></div>
+              <p class="us-head__sub">Конструктор маршрутов обращений: статусы этапов, ручные и автоматические переходы.</p>
+            </div>
+            <div class="us-head__actions">
+              <button class="ms-btn ms-btn--secondary" id="rb-check-btn" type="button"><i class="ms-i ms-i--circle-check ms-i--sm"></i>Проверить</button>
+              <button class="ms-btn ms-btn--primary" id="rb-apply-btn" type="button">Применить</button>
+            </div>
+          </header>
+
+          <div class="ms-tabs" role="tablist" aria-label="Разделы настройки Helpdesk">
+            <button class="ms-tab" role="tab" aria-selected="false">Каталоги ПО и ОС</button>
+            <button class="ms-tab" role="tab" aria-selected="true">Маршруты и статусы</button>
+            <button class="ms-tab" role="tab" aria-selected="false">Сроки обслуживания</button>
+          </div>
+
+          <div class="rb-page" style="margin-top:14px">
+            <div class="rb-routebar">
+              <select class="ms-select" style="width:280px" aria-label="Выбрать маршрут">
+                <option>Стандартный маршрут Максофт</option>
+                <option>Приоритетный (с согласованием)</option>
+              </select>
+              <span class="rb-tag" data-tone="info">По умолчанию</span>
+              <span class="rb-tag" data-tone="ok"><i class="ms-i ms-i--check ms-i--sm"></i>Применён · v3</span>
+              <span class="ms-small ms-muted" id="rb-save-note">Сохранено</span>
+            </div>
+
+            <div class="rb-work" id="rb-work" data-inspector="open">
+              <div class="rb-cv">
+                <div class="rb-toolbar">
+                  <div class="ms-seg" role="group" aria-label="Вид маршрута">
+                    <button type="button" aria-pressed="true"><i class="ms-i ms-i--network ms-i--sm"></i>Схема</button>
+                    <button type="button" aria-pressed="false"><i class="ms-i ms-i--list ms-i--sm"></i>Список</button>
+                  </div>
+                  <div class="rb-legend">
+                    <span class="ms-status ms-status--new"><i class="ms-i ms-i--inbox ms-i--sm"></i>Создано</span>
+                    <span class="ms-status ms-status--working"><i class="ms-i ms-i--play ms-i--sm"></i>В работе</span>
+                    <span class="ms-status ms-status--waiting"><i class="ms-i ms-i--hourglass ms-i--sm"></i>Ожидание</span>
+                    <span class="ms-status ms-status--review"><i class="ms-i ms-i--list-checks ms-i--sm"></i>Проверка</span>
+                    <span class="ms-status ms-status--closed"><i class="ms-i ms-i--check ms-i--sm"></i>Закрыто</span>
+                  </div>
+                  <div class="rb-lines">
+                    <span><svg width="28" height="8" viewBox="0 0 28 8"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="1.8"/></svg>вручную</span>
+                    <span><svg width="28" height="8" viewBox="0 0 28 8"><line x1="0" y1="4" x2="28" y2="4" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/></svg>автоматически</span>
+                  </div>
+                  <div class="rb-zoom">
+                    <button class="ms-btn ms-btn--secondary ms-btn--sm ms-btn--icon" id="rb-zoom-out" type="button" aria-label="Уменьшить"><i class="ms-i ms-i--minus ms-i--sm"></i></button>
+                    <span class="rb-zoom__val" id="rb-zoom-val">100%</span>
+                    <button class="ms-btn ms-btn--secondary ms-btn--sm ms-btn--icon" id="rb-zoom-in" type="button" aria-label="Увеличить"><i class="ms-i ms-i--plus ms-i--sm"></i></button>
+                    <button class="ms-btn ms-btn--secondary ms-btn--sm ms-btn--icon" id="rb-inspector-toggle" type="button" aria-label="Свойства"><i class="ms-i ms-i--sliders-horizontal ms-i--sm"></i></button>
+                  </div>
+                </div>
+
+                <!-- Интерактивный холст схемы маршрута -->
+                <div class="rb-stage" id="rb-stage">
+                  <div class="rb-viewport" id="rb-viewport">
+                    <svg class="rb-svg" id="rb-svg" viewBox="0 0 740 356" preserveAspectRatio="xMinYMin meet"></svg>
+                    <div id="rb-nodes"></div>
+                    <div id="rb-labels"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Правая панель инспектора свойств -->
+              <aside class="rb-inspector" id="rb-inspector" aria-label="Свойства выбранного элемента">
+                <div class="rb-inspector__head">
+                  <span id="rb-insp-title">Статус · В работе</span>
+                  <button class="us-ib us-ib--sm" id="rb-insp-close" type="button" aria-label="Закрыть свойства"><i class="ms-i ms-i--x ms-i--sm"></i></button>
+                </div>
+                <div class="rb-inspector__body" id="rb-insp-body"></div>
+              </aside>
+            </div>
+
+            <!-- Полоса «Проверить сценарий» (ScenarioStrip.tsx) -->
+            <div class="rb-sim">
+              <div class="rb-sim__head">
+                <i class="ms-i ms-i--play ms-i--sm" style="color:var(--brand-text)"></i>
+                <span>Проверить сценарий перехода</span>
+                <span class="ms-small ms-muted" style="margin-left:auto">Ничего не сохраняет и не трогает живые обращения</span>
+              </div>
+              <div class="rb-sim__body">
+                <div class="ms-field" style="width:190px">
+                  <label>Обращение в статусе</label>
+                  <select class="ms-select" id="sim-from">
+                    <option value="working" selected>В работе</option>
+                    <option value="new">Новое</option>
+                    <option value="waiting">Ждём ответа клиента</option>
+                  </select>
+                </div>
+                <div class="ms-field" style="width:230px">
+                  <label>Что произошло</label>
+                  <select class="ms-select" id="sim-event">
+                    <option value="ask_client" selected>Инженер запросил уточнение</option>
+                    <option value="client_reply">Клиент прислал ответ (авто)</option>
+                    <option value="to_review">Инженер отправил решение</option>
+                  </select>
+                </div>
+                <button class="ms-btn ms-btn--primary" id="sim-run-btn" type="button"><i class="ms-i ms-i--play ms-i--sm"></i>Показать результат</button>
+                <div class="rb-sim__note" id="sim-result" hidden><i class="ms-i ms-i--circle-check ms-i--sm"></i><span id="sim-result-text"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Окно просмотра фото на странице (Lightbox) -->
+<div class="img-lightbox" id="img-lightbox" hidden>
+  <div class="img-lightbox__card" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <div class="img-lightbox__head">
+      <span>Рисунок 1. Окно мастера обновления Максофт Сервер 1.0</span>
+      <button class="us-ib" id="lightbox-close" type="button" aria-label="Закрыть"><i class="ms-i ms-i--x"></i></button>
+    </div>
+    <div class="img-lightbox__body">
+      <img src="./assets/installer-step2.png" alt="Окно мастера обновления Максофт Сервер 1.0">
+    </div>
+  </div>
+</div>
+
+<!-- Режим живого сравнения всех 3 стилей одновременно -->
+<div class="compare-modal" id="compare-modal" hidden>
+  <div class="compare-modal__bar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <strong>Сравнение трёх вариантов дизайна на одном экране</strong>
+      <div class="demo-dock__screens" style="display:inline-flex;gap:4px">
+        <button class="demo-dock__chip" data-cmp-screen="home" aria-pressed="true">Главная</button>
+        <button class="demo-dock__chip" data-cmp-screen="article" aria-pressed="false">База знаний</button>
+        <button class="demo-dock__chip" data-cmp-screen="helpdesk" aria-pressed="false">Helpdesk</button>
+        <button class="demo-dock__chip" data-cmp-screen="routes" aria-pressed="false">Маршруты</button>
+      </div>
+    </div>
+    <button class="demo-dock__chip" id="compare-close" type="button">Закрыть (Esc)</button>
+  </div>
+  <div class="compare-modal__grid" id="compare-grid"></div>
+</div>
+
+<!-- Плавающая кнопка «Настройки показа» (скрывается при ?embed=1) -->
+<div class="demo-dock" id="demo-dock">
+  <div class="demo-dock__panel" id="demo-panel" hidden>
+    <div class="demo-dock__top">
+      <span class="demo-dock__title">Настройки показа</span>
+      <button class="demo-dock__x" id="dock-close" type="button" aria-label="Свернуть"><i class="ms-i ms-i--x ms-i--sm"></i></button>
+    </div>
+
+    <div class="demo-dock__sec">
+      <div class="demo-dock__lbl"><span>Вариант дизайна</span><span>клавиши 1 · 2 · 3</span></div>
+      <div class="demo-dock__designs">
+        <button class="demo-dock__btn" data-set-design="contour" aria-pressed="true">Контур<small>как сейчас</small></button>
+        <button class="demo-dock__btn" data-set-design="sreda" aria-pressed="false">Среда<small>баланс</small></button>
+        <button class="demo-dock__btn" data-set-design="vitrina" aria-pressed="false">Витрина<small>выразит.</small></button>
+      </div>
+    </div>
+
+    <div class="demo-dock__sec">
+      <div class="demo-dock__lbl"><span>Экран платформы</span><span>реальный функционал</span></div>
+      <div class="demo-dock__screens">
+        <button class="demo-dock__chip" data-set-screen="home" aria-pressed="true">Главная</button>
+        <button class="demo-dock__chip" data-set-screen="article" aria-pressed="false">База знаний</button>
+        <button class="demo-dock__chip" data-set-screen="helpdesk" aria-pressed="false">Helpdesk</button>
+        <button class="demo-dock__chip" data-set-screen="routes" aria-pressed="false">Маршруты</button>
+      </div>
+    </div>
+
+    <div class="demo-dock__sec">
+      <div class="demo-dock__lbl"><span>Тема оформления</span></div>
+      <div class="demo-dock__row">
+        <button class="demo-dock__chip" data-set-theme="light" aria-pressed="true">Светлая</button>
+        <button class="demo-dock__chip" data-set-theme="dark" aria-pressed="false">Тёмная</button>
+      </div>
+      <button class="demo-dock__compare" id="dock-compare" type="button">Сравнить все 3 варианта на одном экране</button>
+    </div>
+  </div>
+
+  <button class="demo-dock__fab" id="dock-fab" type="button" aria-expanded="false">
+    <i class="ms-i ms-i--palette" aria-hidden="true"></i>
+    <span>Настройки показа</span>
+    <span class="demo-dock__badge" id="dock-current-badge">Контур</span>
+  </button>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+/* Плавающая кнопка «Настройки показа» — не является частью интерфейса Максофт.
+   В режиме видео (?embed=1) скрывается целиком. */
+
+html[data-embed="1"] .demo-dock { display: none !important; }
+
+.demo-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: "Golos Text", system-ui, -apple-system, sans-serif;
+}
+
+.demo-dock__fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 16px 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: #122136;
+  color: #f0f5fb;
+  font: 600 13px/1 "Golos Text", system-ui, sans-serif;
+  box-shadow: 0 10px 28px rgba(8, 19, 36, 0.34), 0 2px 6px rgba(8, 19, 36, 0.2);
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(.22,1,.36,1), background 160ms, box-shadow 180ms;
+}
+.demo-dock__fab:hover {
+  background: #182e4d;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(8, 19, 36, 0.42);
+}
+.demo-dock__fab:active { transform: scale(0.98); }
+.demo-dock__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(49, 145, 209, 0.28);
+  color: #8fd1ff;
+  font: 600 11px/1 "Golos Text", sans-serif;
+}
+
+.demo-dock__panel {
+  width: 312px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(15, 27, 45, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: #eef4fb;
+  box-shadow: 0 20px 54px rgba(6, 14, 28, 0.48);
+  transform-origin: bottom right;
+  animation: dockPop 180ms cubic-bezier(.22,1,.36,1);
+}
+@keyframes dockPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.demo-dock__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.demo-dock__title { font: 600 13.5px/18px "Golos Text", sans-serif; }
+.demo-dock__x {
+  width: 26px; height: 26px; border: 0; border-radius: 7px;
+  background: rgba(255,255,255,0.08); color: #cbd5e1;
+  display: grid; place-items: center; cursor: pointer;
+}
+.demo-dock__x:hover { background: rgba(255,255,255,0.16); color: #fff; }
+
+.demo-dock__sec { margin-bottom: 12px; }
+.demo-dock__sec:last-child { margin-bottom: 0; }
+.demo-dock__lbl {
+  display: flex;
+  justify-content: space-between;
+  font: 500 11px/14px "Golos Text", sans-serif;
+  color: #93a7bf;
+  margin-bottom: 6px;
+}
+
+.demo-dock__designs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.demo-dock__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #dce6f2;
+  font: 600 12px/15px "Golos Text", sans-serif;
+  cursor: pointer;
+  text-align: left;
+  transition: background 150ms, border-color 150ms, transform 140ms;
+}
+.demo-dock__btn small { font: 400 10px/13px "Golos Text", sans-serif; color: #8da2bc; }
+.demo-dock__btn:hover { background: rgba(255,255,255,0.09); border-color: rgba(143,209,255,0.35); }
+.demo-dock__btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(20,93,168,0.65), rgba(49,145,209,0.52));
+  border-color: #62b6f0;
+  color: #ffffff;
+}
+.demo-dock__btn[aria-pressed="true"] small { color: #d5ecff; }
+
+.demo-dock__screens {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+.demo-dock__chip {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #dce6f2;
+  font: 500 12px/1 "Golos Text", sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 140ms, border-color 140ms;
+}
+.demo-dock__chip:hover { background: rgba(255,255,255,0.1); }
+.demo-dock__chip[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0f1d30;
+  border-color: #ffffff;
+  font-weight: 600;
+}
+.demo-dock__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.demo-dock__compare {
+  width: 100%;
+  height: 32px;
+  margin-top: 8px;
+  border: 1px solid rgba(98, 182, 240, 0.45);
+  border-radius: 8px;
+  background: rgba(49, 145, 209, 0.16);
+  color: #b7e0ff;
+  font: 600 12px/1 "Golos Text", sans-serif;
+  cursor: pointer;
+  transition: background 150ms, color 150ms;
+}
+.demo-dock__compare:hover { background: rgba(49, 145, 209, 0.3); color: #fff; }
