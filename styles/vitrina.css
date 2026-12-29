@@ -112,6 +112,14 @@ html[data-design="vitrina"] .vt-topbar {
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
 }
+html[data-design="vitrina"] .vt-top-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+html[data-design="vitrina"] .vt-top-btn.vt-mob-menu {
+  display: none;
+}
 html[data-design="vitrina"] .vt-brand {
   display: inline-flex;
   align-items: center;
@@ -787,10 +795,12 @@ html[data-design="vitrina"][data-theme="dark"] .rb-stage {
     radial-gradient(rgba(131, 203, 255, 0.18) 1.3px, transparent 1.3px);
 }
 html[data-design="vitrina"] .rb-node {
-  height: 60px;
-  border-radius: 16px;
+  height: 58px;
+  padding: 0 9px;
+  gap: 7px;
+  border-radius: 14px;
   background: var(--surface);
-  border: 1.5px solid color-mix(in srgb, var(--c) 38%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--c) 44%, transparent);
   box-shadow: 0 8px 22px rgba(13, 39, 77, 0.09);
   transition: transform 280ms var(--vt-spring), box-shadow 240ms, opacity 180ms, border-color 180ms;
 }
@@ -803,15 +813,19 @@ html[data-design="vitrina"] .rb-node.is-selected {
   box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--c), 0 16px 34px color-mix(in srgb, var(--c) 26%, transparent);
 }
 html[data-design="vitrina"] .rb-node .rb-ico-wrap {
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
   background: var(--c);
   color: #ffffff;
   display: grid;
   place-items: center;
   flex: none;
   box-shadow: 0 4px 10px color-mix(in srgb, var(--c) 32%, transparent);
+}
+html[data-design="vitrina"] .rb-node .rb-ico-wrap .ms-i {
+  width: 14px;
+  height: 14px;
 }
 html[data-design="vitrina"] .rb-edge-path--auto {
   animation: vtDashFlow 1.4s linear infinite;

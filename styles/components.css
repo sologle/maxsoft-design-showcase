@@ -68,15 +68,13 @@
   color: var(--brand-text);
 }
 
-/* Свободное место снизу для плавающей кнопки «Настройки показа» вне режима видео */
-html:not([data-embed="1"]) .us-pg,
-html:not([data-embed="1"]) .us-doc {
-  padding-bottom: 92px;
-}
-/* В режиме покадрового рендера видео смена колонок и зума схемы мгновенна */
-html[data-embed="1"] .us-app,
-html[data-embed="1"] .rb-viewport {
+/* В режиме покадрового рендера видео отключаем все CSS-переходы и анимации,
+   чтобы смена экрана, активной вкладки навигации и зума схемы применялась мгновенно */
+html[data-embed="1"] *,
+html[data-embed="1"] *::before,
+html[data-embed="1"] *::after {
   transition: none !important;
+  animation: none !important;
 }
 
 /* Панель ответа ИИ-помощника (реальная возможность v3.10) */
@@ -465,7 +463,7 @@ html[data-embed="1"] .rb-viewport {
   position: absolute;
   top: 0;
   left: 0;
-  width: 740px;
+  width: 776px;
   height: 356px;
   transform-origin: top left;
   transition: transform 180ms cubic-bezier(.23,1,.32,1);
@@ -481,11 +479,11 @@ html[data-embed="1"] .rb-viewport {
 .rb-edge-path {
   fill: none;
   stroke: var(--ec);
-  stroke-width: 1.8;
+  stroke-width: 1.9;
   transition: stroke-width 140ms, opacity 140ms;
 }
 .rb-edge-path--auto { stroke-dasharray: 7 5; }
-.rb-edge-group.is-dim { opacity: 0.22; }
+.rb-edge-group.is-dim { opacity: 0.56; }
 .rb-edge-group.is-hot .rb-edge-path { stroke-width: 2.8; }
 .rb-edge-group.is-fire .rb-edge-path { stroke-width: 3.2; stroke: var(--success); stroke-dasharray: none; }
 .rb-token {
@@ -497,13 +495,13 @@ html[data-embed="1"] .rb-viewport {
 .rb-token.is-active { opacity: 1; }
 .rb-node {
   position: absolute;
-  width: 196px;
+  width: 214px;
   height: 56px;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 0 11px;
-  border: 1.25px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border: 1.25px solid color-mix(in srgb, var(--c) 58%, transparent);
   border-radius: var(--radius-lg);
   background: var(--cb);
   color: var(--c);
@@ -516,7 +514,7 @@ html[data-embed="1"] .rb-viewport {
   box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--brand);
   z-index: 4;
 }
-.rb-node.is-dim { opacity: 0.34; }
+.rb-node.is-dim { opacity: 0.72; }
 .rb-node[data-family='new'] { --c: var(--status-new); --cb: var(--status-new-bg); }
 .rb-node[data-family='working'] { --c: var(--status-working); --cb: var(--status-working-bg); }
 .rb-node[data-family='waiting'] { --c: var(--status-waiting); --cb: var(--status-waiting-bg); }
@@ -544,10 +542,72 @@ html[data-embed="1"] .rb-viewport {
   transition: opacity 140ms, border-color 140ms, background 140ms, transform 140ms;
 }
 
-/* Адаптив 390px–760px: единая колонка без наложений во всех 3 стилях */
+/* Мобильный ящик навигации */
+.mob-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(11, 20, 34, 0.45);
+  display: flex;
+}
+.mob-drawer[hidden] { display: none; }
+.mob-drawer__sheet {
+  width: min(296px, 84vw);
+  height: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+.mob-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.mob-drawer__brand {
+  font: 700 16px/20px var(--font-sans);
+  color: var(--ink);
+}
+.mob-drawer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  flex: 1;
+}
+.mob-drawer__nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  text-decoration: none;
+  font: 500 14px/20px var(--font-sans);
+}
+.mob-drawer__nav a[aria-current="page"] {
+  background: var(--side-selected);
+  color: var(--brand-text);
+  font-weight: 600;
+}
+.mob-drawer__foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.mob-drawer__foot .ms-btn { width: 100%; }
+
+/* Адаптив 390px–760px: сохраняем эталонную мобильную навигацию Контура и компактную шапку Витрины */
 @media (max-width: 760px) {
   .us-app { grid-template-columns: minmax(0, 1fr) !important; }
   .us-rail, .us-col { display: none !important; }
+  .us-ib.us-menu { display: inline-grid !important; }
+  .us-bar [data-toggle] { display: none !important; }
   .us-cols { display: block !important; }
   .us-cols__aside { margin-top: 20px; padding: 16px 0 0 !important; border-left: 0 !important; border-top: 1px solid var(--line); }
   .us-doc { grid-template-columns: minmax(0, 1fr) !important; padding: 16px !important; }
@@ -556,14 +616,15 @@ html[data-embed="1"] .rb-viewport {
   .rb-work { grid-template-columns: minmax(0, 1fr) !important; }
   .rb-inspector { border-left: 0; border-top: 1px solid var(--line); }
   .vt-topbar { padding: 0 12px !important; gap: 8px !important; }
-  .vt-nav { overflow-x: auto; max-width: 68vw; }
+  .vt-nav { display: none !important; }
+  .vt-mob-menu { display: grid !important; }
   .vt-user-pill span:last-child { display: none; }
   .home-search-wrap .us-toolbar { flex-wrap: wrap !important; }
   .home-search-wrap .us-search { flex: 1 1 100% !important; min-width: 100%; }
   .vt-mode-pill { width: 100%; justify-content: stretch; margin-top: 4px; }
   .vt-mode-pill button { flex: 1; min-width: 0 !important; }
 }
-.rb-elabel.is-dim { opacity: 0.25; }
+.rb-elabel.is-dim { opacity: 0.64; }
 .rb-elabel.is-selected { background: var(--brand-soft); border-width: 2px; z-index: 5; }
 .rb-elabel.is-fire { border-color: var(--success); border-width: 2px; background: var(--success-bg); color: var(--success); }
 

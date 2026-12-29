@@ -44,24 +44,24 @@
     closed: { label: 'Закрыто', icon: 'check', cls: 'ms-status--closed', step: 5 },
   };
 
-  /* ===== ДАННЫЕ КОНСТРУКТОРА МАРШРУТОВ (чистая сетка 740×356, ноль наложений) ===== */
+  /* ===== ДАННЫЕ КОНСТРУКТОРА МАРШРУТОВ (чистая сетка 776×356, ноль наложений и обрезаний) ===== */
   const ROUTE_NODES = [
-    { id: 'new', name: 'Новое', clientName: 'Новое', stage: 'Создано', family: 'new', icon: 'inbox', count: 2, start: true, x: 16, y: 58 },
-    { id: 'approval', name: 'На согласовании', clientName: 'Ждёт согласования', stage: 'Ожидание', family: 'waiting', icon: 'hourglass', count: 1, x: 16, y: 266 },
-    { id: 'working', name: 'В работе', clientName: 'В работе у поддержки', stage: 'В работе', family: 'working', icon: 'play', count: 4, x: 272, y: 58 },
-    { id: 'waiting', name: 'Ждём ответа клиента', clientName: 'Ждём вашего ответа', stage: 'Ожидание', family: 'waiting', icon: 'hourglass', count: 2, x: 272, y: 266 },
-    { id: 'review', name: 'Проверка решения', clientName: 'Подтвердите решение', stage: 'Проверка', family: 'review', icon: 'list-checks', count: 3, x: 528, y: 58 },
-    { id: 'closed', name: 'Закрыто', clientName: 'Закрыто', stage: 'Закрыто', family: 'closed', icon: 'check', count: 0, x: 528, y: 266 },
+    { id: 'new', name: 'Новое', clientName: 'Новое', stage: 'Создано', family: 'new', icon: 'inbox', count: 2, start: true, x: 12, y: 58 },
+    { id: 'approval', name: 'На согласовании', clientName: 'Ждёт согласования', stage: 'Ожидание', family: 'waiting', icon: 'hourglass', count: 1, x: 12, y: 266 },
+    { id: 'working', name: 'В работе', clientName: 'В работе у поддержки', stage: 'В работе', family: 'working', icon: 'play', count: 4, x: 281, y: 58 },
+    { id: 'waiting', name: 'Ждём ответа клиента', clientName: 'Ждём вашего ответа', stage: 'Ожидание', family: 'waiting', icon: 'hourglass', count: 2, x: 281, y: 266 },
+    { id: 'review', name: 'Проверка решения', clientName: 'Подтвердите решение', stage: 'Проверка', family: 'review', icon: 'list-checks', count: 3, x: 550, y: 58 },
+    { id: 'closed', name: 'Закрыто', clientName: 'Закрыто', stage: 'Закрыто', family: 'closed', icon: 'check', count: 0, x: 550, y: 266 },
   ];
 
   const ROUTE_EDGES = [
-    { id: 'e-take', from: 'new', to: 'working', kind: 'manual', label: 'Взять в работу', roles: 'Инженер поддержки', family: 'working', path: 'M 212 82 C 234 40, 250 40, 268 82', lx: 242, ly: 22 },
-    { id: 'e-appr', from: 'new', to: 'approval', kind: 'manual', label: 'На согласование', roles: 'Администратор компании', family: 'waiting', path: 'M 94 114 C 94 176, 94 204, 94 262', lx: 94, ly: 186 },
-    { id: 'e-appr-ok', from: 'approval', to: 'working', kind: 'manual', label: 'Согласовано', roles: 'Администратор компании', family: 'working', path: 'M 212 284 C 244 252, 240 124, 268 96', lx: 224, ly: 150 },
-    { id: 'e-ask', from: 'working', to: 'waiting', kind: 'manual', label: 'Уточнение', roles: 'Инженер поддержки', family: 'waiting', path: 'M 332 114 C 320 174, 320 206, 332 262', lx: 318, ly: 214 },
-    { id: 'e-reply', from: 'waiting', to: 'working', kind: 'auto', label: 'Ответ клиента', roles: 'Автоматически по событию', family: 'working', path: 'M 412 262 C 424 206, 424 174, 412 114', lx: 444, ly: 162 },
-    { id: 'e-rev', from: 'working', to: 'review', kind: 'manual', label: 'На проверку', roles: 'Инженер поддержки', family: 'review', path: 'M 468 82 C 490 40, 506 40, 524 82', lx: 498, ly: 22 },
-    { id: 'e-close', from: 'review', to: 'closed', kind: 'auto', label: 'Закрыть / 5 дн.', roles: 'Клиент или таймер', family: 'closed', path: 'M 626 114 C 626 176, 626 204, 626 262', lx: 626, ly: 186 },
+    { id: 'e-take', from: 'new', to: 'working', kind: 'manual', label: 'Взять в работу', roles: 'Инженер поддержки', family: 'working', path: 'M 226 82 C 246 40, 261 40, 277 82', lx: 254, ly: 22 },
+    { id: 'e-appr', from: 'new', to: 'approval', kind: 'manual', label: 'На согласование', roles: 'Администратор компании', family: 'waiting', path: 'M 102 114 C 102 176, 102 204, 102 262', lx: 102, ly: 188 },
+    { id: 'e-appr-ok', from: 'approval', to: 'working', kind: 'manual', label: 'Согласовано', roles: 'Администратор компании', family: 'working', path: 'M 226 284 C 258 252, 253 124, 277 96', lx: 236, ly: 148 },
+    { id: 'e-ask', from: 'working', to: 'waiting', kind: 'manual', label: 'Уточнение', roles: 'Инженер поддержки', family: 'waiting', path: 'M 346 114 C 334 174, 334 206, 346 262', lx: 332, ly: 216 },
+    { id: 'e-reply', from: 'waiting', to: 'working', kind: 'auto', label: 'Ответ клиента', roles: 'Автоматически по событию', family: 'working', path: 'M 430 262 C 442 206, 442 174, 430 114', lx: 462, ly: 160 },
+    { id: 'e-rev', from: 'working', to: 'review', kind: 'manual', label: 'На проверку', roles: 'Инженер поддержки', family: 'review', path: 'M 495 82 C 515 40, 530 40, 546 82', lx: 523, ly: 22 },
+    { id: 'e-close', from: 'review', to: 'closed', kind: 'auto', label: 'Закрыть / 5 дн.', roles: 'Клиент или таймер', family: 'closed', path: 'M 657 114 C 657 176, 657 204, 657 262', lx: 657, ly: 188 },
   ];
 
   const ROLE_PERSONAS = {
@@ -81,6 +81,7 @@
     document.querySelectorAll('[data-set-design]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.setDesign === design));
     });
+    if (STATE.screen === 'routes') requestAnimationFrame(fitRouteViewport);
   }
 
   function setTheme(theme) {
@@ -179,7 +180,7 @@
     if (homeSearchInput) {
       homeSearchInput.placeholder = open
         ? 'Спросите ИИ-помощника своими словами…'
-        : 'Что вы хотите найти в базе знаний?';
+        : 'Поиск по базе знаний';
     }
   }
   aiBtn.addEventListener('click', () => setHomeAiOpen(aiDrawer.hidden));
@@ -507,7 +508,7 @@
     rbNodes.innerHTML = ROUTE_NODES.map((n) => {
       const sel = STATE.routeSelected?.kind === 'node' && STATE.routeSelected.id === n.id;
       const dim = focus && !focus.nodes.has(n.id);
-      const cap = `${n.stage}${n.family === 'closed' ? '' : ` · ${n.count} обр.`}${n.start ? ' · начало' : ''}`;
+      const cap = `${n.stage}${n.family === 'closed' ? '' : ` · ${n.count} обр.`}${n.start ? ' · старт' : ''}`;
       return `<div class="rb-node ${sel ? 'is-selected' : ''} ${dim ? 'is-dim' : ''}" data-node-id="${n.id}" data-family="${n.family}" style="left:${n.x}px;top:${n.y}px">
         <span class="rb-ico-wrap"><i class="ms-i ms-i--${n.icon}"></i></span>
         <span class="rb-node__text">
@@ -661,11 +662,17 @@
     }
     const stage = document.getElementById('rb-stage');
     if (!stage || !stage.clientWidth) return;
-    const baseScale = Math.min(1.06, Math.max(0.64, (stage.clientWidth - 20) / 740));
+    const scaleX = (stage.clientWidth - 16) / 776;
+    const scaleY = (stage.clientHeight - 8) / 356;
+    const baseScale = Math.min(1.02, Math.max(0.55, Math.min(scaleX, scaleY)));
     const finalScale = +(baseScale * STATE.routeZoom).toFixed(3);
-    const tx = Math.max(0, (stage.clientWidth - 740 * finalScale) / 2);
+    const tx = Math.max(0, (stage.clientWidth - 776 * finalScale) / 2);
     const ty = Math.max(0, (stage.clientHeight - 356 * finalScale) / 2);
     rbViewport.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${finalScale})`;
+  }
+  const rbStageEl = document.getElementById('rb-stage');
+  if (rbStageEl && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => { if (STATE.screen === 'routes') fitRouteViewport(); }).observe(rbStageEl);
   }
 
   document.getElementById('rb-inspector-toggle').addEventListener('click', () => {
@@ -688,12 +695,30 @@
   });
   window.addEventListener('resize', () => { if (STATE.screen === 'routes') fitRouteViewport(); });
 
+  // Мобильный режим (как в эталоне Контура v3.3: < 760px) и ящик навигации
+  const mobDrawer = document.getElementById('mobile-nav-drawer');
+  function syncMobileMode() {
+    if (window.innerWidth < 760) app.dataset.mobile = '';
+    else delete app.dataset.mobile;
+  }
+  syncMobileMode();
+  window.addEventListener('resize', syncMobileMode);
+
+  function setMobDrawer(open) {
+    if (mobDrawer) mobDrawer.hidden = !open;
+  }
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => setMobDrawer(true));
+  document.getElementById('vt-mobile-menu-btn')?.addEventListener('click', () => setMobDrawer(true));
+  document.getElementById('mobile-menu-close')?.addEventListener('click', () => setMobDrawer(false));
+  mobDrawer?.addEventListener('click', (e) => { if (e.target === mobDrawer) setMobDrawer(false); });
+
   /* ===== РЕЙКА, ПАНЕЛЬ НАСТРОЕК ПОКАЗА И РЕЖИМ «3 СРАЗУ» ===== */
   document.querySelectorAll('[data-nav]').forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
       if (a.dataset.nav === 'helpdesk') STATE.hdView = 'queue';
       setScreen(a.dataset.nav);
+      setMobDrawer(false);
     });
   });
   document.querySelectorAll('#screen-home [data-open-ticket]').forEach((a) => {
@@ -764,9 +789,9 @@
       b.setAttribute('aria-pressed', String(b.dataset.cmpScreen === cmpScreen));
     });
     const list = [
-      { id: 'contour', title: '01 · Контур (сейчас)' },
-      { id: 'sreda', title: '02 · Среда (баланс)' },
-      { id: 'vitrina', title: '03 · Витрина (выразительный)' },
+      { id: 'contour', title: '01 · Контур · текущий' },
+      { id: 'sreda', title: '02 · Среда · мягкий' },
+      { id: 'vitrina', title: '03 · Витрина · портальный' },
     ];
     cmpGrid.innerHTML = list.map((d) => `
       <div class="compare-modal__cell">
@@ -797,6 +822,7 @@
     else if (e.key === '3') setDesign('vitrina');
     else if (e.key === 'Escape') {
       setLightbox(false);
+      setMobDrawer(false);
       cmpModal.hidden = true;
       dockPanel.hidden = true;
     }
@@ -834,14 +860,15 @@
     scrollToArticleEl(id, offset = 24) {
       const el = document.getElementById(id);
       if (!el) return 0;
-      const top = Math.max(0, el.offsetTop - offset);
+      const top = Math.max(0, mainScroll.scrollTop + (el.getBoundingClientRect().top - mainScroll.getBoundingClientRect().top) - offset);
       mainScroll.scrollTop = top;
       updateArticleScrollSpy();
       return top;
     },
     getArticleElTop(id, offset = 24) {
       const el = document.getElementById(id);
-      return el ? Math.max(0, el.offsetTop - offset) : 0;
+      if (!el) return 0;
+      return Math.max(0, mainScroll.scrollTop + (el.getBoundingClientRect().top - mainScroll.getBoundingClientRect().top) - offset);
     },
     setTicketStatus,
     setStatusMenuOpen(open) { stMenu.hidden = !open; stTrigger.setAttribute('aria-expanded', String(open)); },

@@ -20,10 +20,13 @@
 
   <!-- ===== Верхняя навигация (видна только в стиле «Витрина») ===== -->
   <header class="vt-topbar" aria-label="Верхняя навигация">
-    <a class="vt-brand" href="#home" data-nav="home">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="3115 5275 9251 8734" aria-hidden="true" style="fill-rule:evenodd;clip-rule:evenodd"><path fill="#3191D1" d="M7737.71 9543.72c-113.78,-57.64 -785.88,-950.3 -878.61,-1068.85l-1692.28 -2141.15c-207.29,-266.07 -627.32,-877.6 -914.33,-1002.8 -331.64,-144.66 -1058.17,23.32 -1114.42,682.99 -48.14,564.42 -5.41,1331.54 -5.41,1917.84 0,1277.96 0,2555.93 0,3833.89 0,426.09 -70.06,1524.22 98.23,1823.82 279.21,497.04 927.18,539.5 1296.89,189.57 194.5,-184.11 240.22,-387.38 239.85,-719.44l-0.2 -2875.44c0,-1875.7 -148.28,-1924.33 631.99,-920.38l1268.94 1606.34c352.46,437.67 543.83,844.74 1069.49,846.66 310.11,1.13 493.75,-102.86 660.02,-321.29l1273.29 -1601.88c1102.54,-1341.99 1048.3,-1572.75 1048.3,-543.95l-0.2 3834.04c-0.35,337.07 61.7,528.51 246.73,701.02 421.33,392.81 1065,233.21 1293.22,-204.9 162.74,-312.43 91.94,-1377.82 91.94,-1814.17 0,-1277.96 0,-2555.93 0,-3833.89 0,-603.24 36.21,-1325.81 -2.57,-1914.44 -19.76,-300.04 -164.73,-482.44 -355.56,-592.1 -631.46,-362.84 -959.26,-6.1 -1265.67,392.74l-2537.69 3213.03c-85.32,111.04 -346.99,478.21 -451.95,512.74z"/></svg>
-      <span>Максофт</span>
-    </a>
+    <div class="vt-top-left">
+      <button class="vt-top-btn vt-mob-menu" type="button" id="vt-mobile-menu-btn" aria-label="Открыть меню" aria-haspopup="dialog"><i class="ms-i ms-i--menu" aria-hidden="true"></i></button>
+      <a class="vt-brand" href="#home" data-nav="home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="3115 5275 9251 8734" aria-hidden="true" style="fill-rule:evenodd;clip-rule:evenodd"><path fill="#3191D1" d="M7737.71 9543.72c-113.78,-57.64 -785.88,-950.3 -878.61,-1068.85l-1692.28 -2141.15c-207.29,-266.07 -627.32,-877.6 -914.33,-1002.8 -331.64,-144.66 -1058.17,23.32 -1114.42,682.99 -48.14,564.42 -5.41,1331.54 -5.41,1917.84 0,1277.96 0,2555.93 0,3833.89 0,426.09 -70.06,1524.22 98.23,1823.82 279.21,497.04 927.18,539.5 1296.89,189.57 194.5,-184.11 240.22,-387.38 239.85,-719.44l-0.2 -2875.44c0,-1875.7 -148.28,-1924.33 631.99,-920.38l1268.94 1606.34c352.46,437.67 543.83,844.74 1069.49,846.66 310.11,1.13 493.75,-102.86 660.02,-321.29l1273.29 -1601.88c1102.54,-1341.99 1048.3,-1572.75 1048.3,-543.95l-0.2 3834.04c-0.35,337.07 61.7,528.51 246.73,701.02 421.33,392.81 1065,233.21 1293.22,-204.9 162.74,-312.43 91.94,-1377.82 91.94,-1814.17 0,-1277.96 0,-2555.93 0,-3833.89 0,-603.24 36.21,-1325.81 -2.57,-1914.44 -19.76,-300.04 -164.73,-482.44 -355.56,-592.1 -631.46,-362.84 -959.26,-6.1 -1265.67,392.74l-2537.69 3213.03c-85.32,111.04 -346.99,478.21 -451.95,512.74z"/></svg>
+        <span>Максофт</span>
+      </a>
+    </div>
     <nav class="vt-nav" aria-label="Разделы портала">
       <a href="#home" data-nav="home" aria-current="page"><i class="ms-i ms-i--house ms-i--sm" aria-hidden="true"></i>Главная</a>
       <a href="#article" data-nav="article"><i class="ms-i ms-i--book-open ms-i--sm" aria-hidden="true"></i>База знаний</a>
@@ -135,6 +138,7 @@
   <!-- ===== Основная область страницы ===== -->
   <div class="us-page">
     <header class="us-bar">
+      <button class="us-ib us-menu" type="button" id="mobile-menu-btn" aria-label="Открыть меню" aria-haspopup="dialog"><i class="ms-i ms-i--menu" aria-hidden="true"></i></button>
       <button class="us-ib" type="button" id="ctx-toggle" data-toggle data-tip="Свернуть панель  ·  [" data-tip-pos="below" aria-label="Свернуть панель" aria-expanded="true"><i class="ms-i ms-i--panel-left-close" aria-hidden="true"></i></button>
       <nav class="us-bar__crumbs" id="bar-crumbs" aria-label="Путь"><span aria-current="page">Главная</span></nav>
       <div class="us-bar__tools" id="bar-tools">
@@ -164,7 +168,7 @@
               <div class="us-toolbar" style="margin-top:0">
                 <div class="us-search">
                   <i class="ms-i ms-i--search" aria-hidden="true"></i>
-                  <input class="ms-input" id="home-search-input" type="search" placeholder="Что вы хотите найти в базе знаний?" aria-label="Поиск по базе знаний">
+                  <input class="ms-input" id="home-search-input" type="search" placeholder="Поиск по базе знаний" aria-label="Поиск по базе знаний">
                 </div>
                 <button class="ms-btn ms-btn--primary home-search-btn" id="home-search-go" type="button">Найти</button>
                 <div class="vt-mode-pill" id="vt-mode-pill" data-mode="search" role="group" aria-label="Режим поиска">
@@ -733,7 +737,26 @@ sudo ./install-1.0.sh --upgrade</pre>
   <div class="compare-modal__grid" id="compare-grid"></div>
 </div>
 
-<!-- Плавающая кнопка «Настройки показа» (скрывается при ?embed=1) -->
+<!-- Мобильное меню навигации (открывается по кнопке меню на узких экранах) -->
+<div class="mob-drawer" id="mobile-nav-drawer" hidden>
+  <div class="mob-drawer__sheet" role="dialog" aria-modal="true" aria-label="Разделы платформы">
+    <div class="mob-drawer__head">
+      <span class="mob-drawer__brand">Максофт</span>
+      <button class="us-ib" type="button" id="mobile-menu-close" aria-label="Закрыть меню"><i class="ms-i ms-i--x"></i></button>
+    </div>
+    <nav class="mob-drawer__nav" aria-label="Основные разделы">
+      <a href="#home" data-nav="home"><i class="ms-i ms-i--house"></i><span>Главная</span></a>
+      <a href="#article" data-nav="article"><i class="ms-i ms-i--book-open"></i><span>База знаний</span></a>
+      <a href="#helpdesk" data-nav="helpdesk"><i class="ms-i ms-i--message-square"></i><span>Поддержка</span></a>
+      <a href="#routes" data-nav="routes"><i class="ms-i ms-i--settings"></i><span>Настройка маршрутов</span></a>
+    </nav>
+    <div class="mob-drawer__foot">
+      <button class="ms-btn ms-btn--secondary" type="button" data-theme-toggle><i class="ms-i ms-i--moon ms-i--sm"></i>Сменить тему</button>
+    </div>
+  </div>
+</div>
+
+<!-- Нижняя панель настроек показа (выделенная полоса вне интерфейса платформы; скрывается при ?embed=1) -->
 <div class="demo-dock" id="demo-dock">
   <div class="demo-dock__panel" id="demo-panel" hidden>
     <div class="demo-dock__top">
@@ -744,14 +767,14 @@ sudo ./install-1.0.sh --upgrade</pre>
     <div class="demo-dock__sec">
       <div class="demo-dock__lbl"><span>Вариант дизайна</span><span>клавиши 1 · 2 · 3</span></div>
       <div class="demo-dock__designs">
-        <button class="demo-dock__btn" data-set-design="contour" aria-pressed="true">Контур<small>как сейчас</small></button>
-        <button class="demo-dock__btn" data-set-design="sreda" aria-pressed="false">Среда<small>баланс</small></button>
-        <button class="demo-dock__btn" data-set-design="vitrina" aria-pressed="false">Витрина<small>выразит.</small></button>
+        <button class="demo-dock__btn" data-set-design="contour" aria-pressed="true">Контур<small>текущий</small></button>
+        <button class="demo-dock__btn" data-set-design="sreda" aria-pressed="false">Среда<small>мягкий</small></button>
+        <button class="demo-dock__btn" data-set-design="vitrina" aria-pressed="false">Витрина<small>портальный</small></button>
       </div>
     </div>
 
     <div class="demo-dock__sec">
-      <div class="demo-dock__lbl"><span>Экран платформы</span><span>реальный функционал</span></div>
+      <div class="demo-dock__lbl"><span>Экран платформы</span><span>единый функционал</span></div>
       <div class="demo-dock__screens">
         <button class="demo-dock__chip" data-set-screen="home" aria-pressed="true">Главная</button>
         <button class="demo-dock__chip" data-set-screen="article" aria-pressed="false">База знаний</button>
@@ -770,11 +793,21 @@ sudo ./install-1.0.sh --upgrade</pre>
     </div>
   </div>
 
-  <button class="demo-dock__fab" id="dock-fab" type="button" aria-expanded="false">
-    <i class="ms-i ms-i--palette" aria-hidden="true"></i>
-    <span>Настройки показа</span>
-    <span class="demo-dock__badge" id="dock-current-badge">Контур</span>
-  </button>
+  <div class="demo-bar" role="region" aria-label="Панель переключения вариантов дизайна">
+    <div class="demo-bar__left">
+      <span class="demo-bar__label">Стенд сравнения</span>
+      <div class="demo-bar__tabs" role="group" aria-label="Быстрый выбор варианта">
+        <button class="demo-bar__tab" type="button" data-set-design="contour" aria-pressed="true">01 · Контур</button>
+        <button class="demo-bar__tab" type="button" data-set-design="sreda" aria-pressed="false">02 · Среда</button>
+        <button class="demo-bar__tab" type="button" data-set-design="vitrina" aria-pressed="false">03 · Витрина</button>
+      </div>
+    </div>
+    <button class="demo-dock__fab" id="dock-fab" type="button" aria-expanded="false">
+      <i class="ms-i ms-i--palette" aria-hidden="true"></i>
+      <span>Настройки показа</span>
+      <span class="demo-dock__badge" id="dock-current-badge">Контур</span>
+    </button>
+  </div>
 </div>
 
 <script src="./app.js"></script>
