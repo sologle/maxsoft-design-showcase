@@ -244,7 +244,13 @@
 
   function setHomeAiOpen(open, query) {
     aiDrawer.hidden = !open;
-    if (query) document.getElementById('home-ai-q').textContent = query;
+    if (query) {
+      document.getElementById('home-ai-q').textContent = query;
+      const ansEl = document.getElementById('home-ai-ans');
+      if (ansEl) {
+        ansEl.innerHTML = AI_ANSWERS[query] || `По запросу «${query}» найдены инструкции в разделе «Установка и обновление». Проверьте резервную копию и параметры запуска службы <code>maxsoft</code> [1].`;
+      }
+    }
     if (vtPill) {
       vtPill.dataset.mode = open ? 'ai' : 'search';
       vtPill.querySelectorAll('button').forEach((b) => {
@@ -257,6 +263,16 @@
         : 'Поиск по базе знаний';
     }
   }
+  homeSearchInput?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const val = (homeSearchInput.value || '').trim();
+    if (STATE.design === 'vitrina' && vtPill?.dataset.mode === 'ai') {
+      setHomeAiOpen(true, val || 'Как безопасно обновить сервер до версии 1.0?');
+    } else {
+      setScreen('article');
+    }
+  });
   aiBtn.addEventListener('click', () => {
     if (STATE.design === 'vitrina') setHomeAiOpen(aiDrawer.hidden);
     else setAssistantOpen(true, true);

@@ -436,7 +436,9 @@ html[data-design="vitrina"] .home-search-wrap .ms-input::placeholder { color: #6
 html[data-design="vitrina"] .home-search-wrap .us-search .ms-i { color: #1b72c8; }
 html[data-design="vitrina"] .vt-mode-pill {
   position: relative;
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 272px;
   background: #e6effa;
   padding: 3px;
   border-radius: 12px;
@@ -447,13 +449,13 @@ html[data-design="vitrina"] .vt-mode-pill__thumb {
   top: 3px; bottom: 3px; left: 3px;
   width: calc(50% - 3px);
   border-radius: 9px;
-  background: linear-gradient(135deg, #1968bd, #309be6);
-  box-shadow: 0 3px 10px rgba(25, 104, 189, 0.32);
+  background: linear-gradient(135deg, #12539e, #1e74c9);
+  box-shadow: 0 3px 10px rgba(18, 83, 158, 0.34);
   transition: transform 340ms var(--vt-spring), background 240ms;
 }
 html[data-design="vitrina"] .vt-mode-pill[data-mode="ai"] .vt-mode-pill__thumb {
   transform: translateX(100%);
-  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  background: linear-gradient(135deg, #3b38b8, #0c72ad);
 }
 html[data-design="vitrina"] .vt-mode-pill button {
   position: relative;
@@ -461,7 +463,8 @@ html[data-design="vitrina"] .vt-mode-pill button {
   border: 0;
   background: transparent;
   height: 34px;
-  min-width: 112px;
+  width: 100%;
+  min-width: 0;
   padding: 0 12px;
   border-radius: 9px;
   display: inline-flex;
@@ -469,7 +472,8 @@ html[data-design="vitrina"] .vt-mode-pill button {
   justify-content: center;
   gap: 6px;
   font: 700 12.5px/1 var(--font-sans);
-  color: #425a78;
+  color: #364e6c;
+  white-space: nowrap;
   cursor: pointer;
   transition: color 200ms;
 }

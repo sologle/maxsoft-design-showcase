@@ -194,20 +194,20 @@
             </div>
           </div>
 
-          <!-- Панель ответа ИИ-помощника (открывается при клике или в режиме ИИ) -->
+          <!-- Панель ответа ИИ-помощника (в Витрине — встроенная под поиском, с тем же текстом ответа и источниками) -->
           <div class="ai-drawer" id="home-ai-drawer" hidden>
             <div class="ai-drawer__head">
               <i class="ms-i ms-i--sparkles" aria-hidden="true"></i>
-              <span>ИИ-помощник по базе знаний</span>
+              <span>Помощник по базе знаний</span>
               <button class="us-ib us-ib--sm ai-drawer__close" id="home-ai-close" type="button" aria-label="Закрыть"><i class="ms-i ms-i--x ms-i--sm"></i></button>
             </div>
             <div class="ai-drawer__q" id="home-ai-q">Как безопасно обновить сервер до версии 1.0?</div>
-            <p class="ai-drawer__ans">Остановите службы <code>maxsoft</code>, соберите резервную копию каталога <code>/var/lib/maxsoft</code> и запустите установщик с флагом <code>--upgrade</code>. Весь процесс занимает около 15 минут; после запуска проверьте версию командой <code>maxsoft --version</code>.</p>
+            <p class="ai-drawer__ans" id="home-ai-ans">Остановите службы <code>maxsoft</code>, сделайте резервную копию каталога <code>/var/lib/maxsoft</code> и запустите установщик с флагом <code>--upgrade</code> [1]. После запуска проверьте версию командой <code>maxsoft --version</code> — должно быть <code>1.0.0</code>. Откат возможен только из резервной копии [2].</p>
             <div class="ai-drawer__refs">
               <span>Источники:</span>
-              <a href="#article" data-nav="article">Установка обновления 1.0 на сервер</a>
+              <a href="#article" data-nav="article">[1] Установка обновления 1.0 на сервер</a>
               <span>·</span>
-              <a href="#article" data-nav="article">Откат обновления</a>
+              <a href="#article" data-nav="article">[2] Откат обновления и резервная копия</a>
             </div>
           </div>
 

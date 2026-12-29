@@ -435,9 +435,23 @@ html[data-theme="dark"] .kb-assistant-pane {
 }
 
 @media (max-width: 760px) {
+  /* На узком экране 390px размещаем круглого маскота в верхней полосе рядом с поиском,
+     чтобы он оставался на виду и не перекрывал ссылки и карточки содержимого */
   .kb-assistant-toggle {
-    --kb-fab-size: 58px;
-    --kb-fab-inset: 14px;
+    --kb-fab-size: 36px;
+    top: 6px;
+    right: 48px;
+    bottom: auto;
+    z-index: 45;
+  }
+  .kb-assistant-toggle-tip {
+    top: calc(100% + 10px);
+    bottom: auto;
+  }
+  .kb-assistant-toggle-tip::after {
+    top: -6px;
+    bottom: auto;
+    transform: rotate(225deg);
   }
   .kb-assistant-pane {
     top: 0;

@@ -224,10 +224,10 @@ html:not([data-embed="1"]) .us-app {
 .demo-dock__compare:hover { background: rgba(49, 145, 209, 0.3); color: #fff; }
 
 @media (max-width: 760px) {
-  .demo-bar { padding: 0 8px; gap: 6px; }
+  .demo-bar { padding: 0 6px; gap: 6px; }
   .demo-bar__label, .demo-bar__num { display: none; }
-  .demo-bar__tabs { overflow-x: auto; max-width: calc(100vw - 104px); }
-  .demo-bar__tab { padding: 0 7px; font-size: 11.5px; }
+  .demo-bar__tabs { overflow-x: auto; max-width: calc(100vw - 102px); padding: 2px; }
+  .demo-bar__tab { height: 36px; padding: 0 8px; font-size: 12px; }
+  .demo-dock__fab { height: 38px; padding: 0 8px; gap: 5px; flex: none; }
   .demo-dock__fab span:not(.demo-dock__badge) { display: none; }
-  .demo-dock__fab { padding: 0 7px; gap: 5px; flex: none; }
 }
