@@ -529,12 +529,14 @@ html[data-design="vitrina"] .sec-card::before {
   transition: opacity 220ms;
   pointer-events: none;
 }
-html[data-design="vitrina"] .sec-card:hover {
+html[data-design="vitrina"] .sec-card:hover,
+html[data-design="vitrina"] .sec-card.is-hover {
   transform: translateY(-3px);
   box-shadow: var(--vt-shadow-lg);
   border-color: color-mix(in srgb, var(--brand) 38%, transparent);
 }
-html[data-design="vitrina"] .sec-card:hover::before { opacity: 1; }
+html[data-design="vitrina"] .sec-card:hover::before,
+html[data-design="vitrina"] .sec-card.is-hover::before { opacity: 1; }
 html[data-design="vitrina"] .sec-card__ico {
   width: 36px;
   height: 36px;
@@ -582,7 +584,8 @@ html[data-design="vitrina"] .us-row {
   transition: background 180ms, transform 260ms var(--vt-spring);
 }
 html[data-design="vitrina"] .us-row:first-child { border-top-color: transparent; }
-html[data-design="vitrina"] .us-row:hover {
+html[data-design="vitrina"] .us-row:hover,
+html[data-design="vitrina"] .us-row.is-hover {
   background: var(--side-hover);
   transform: translateX(4px);
 }
@@ -720,7 +723,8 @@ html[data-design="vitrina"] .queue-kanban__card {
   box-shadow: 0 3px 12px rgba(13, 39, 77, 0.05);
   transition: transform 280ms var(--vt-spring), box-shadow 240ms, border-color 180ms;
 }
-html[data-design="vitrina"] .queue-kanban__card:hover {
+html[data-design="vitrina"] .queue-kanban__card:hover,
+html[data-design="vitrina"] .queue-kanban__card.is-hover {
   transform: translateY(-3px) scale(1.01);
   box-shadow: var(--vt-shadow-lg);
   border-color: color-mix(in srgb, var(--brand) 42%, transparent);
@@ -804,7 +808,8 @@ html[data-design="vitrina"] .rb-node {
   box-shadow: 0 8px 22px rgba(13, 39, 77, 0.09);
   transition: transform 280ms var(--vt-spring), box-shadow 240ms, opacity 180ms, border-color 180ms;
 }
-html[data-design="vitrina"] .rb-node:hover {
+html[data-design="vitrina"] .rb-node:hover,
+html[data-design="vitrina"] .rb-node.is-hover {
   transform: translateY(-3px) scale(1.02);
   box-shadow: 0 14px 30px color-mix(in srgb, var(--c) 24%, rgba(13, 39, 77, 0.14));
   border-color: var(--c);

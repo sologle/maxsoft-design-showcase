@@ -1,0 +1,574 @@
+/* ==========================================================================
+   ДИЗАЙН 02 · «ГРАНЬ» (Промежуточный между Контуром и Средой)
+   Философия: плотный рабочий ритм и сдержанные скругления Контура (4–8 px,
+   минимум лишнего воздуха), но с лёгким разделением поверхностей, чёткими
+   карточками и плавными тактильными анимациями отклика (как в Среде).
+   Применяется только при html[data-design="gran"]. Контур не затрагивается.
+   ========================================================================== */
+
+html[data-design="gran"] {
+  --font-sans: "Golos Text", "Onest", system-ui, -apple-system, sans-serif;
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --sunken: #eef1f5;
+  --side: #f7f9fc;
+  --side-hover: #eaeff6;
+  --side-selected: #dfeaf7;
+  --side-accent: #145da8;
+  --ink: #17212e;
+  --muted: #506073;
+  --line: #d8e0ea;
+  --line-strong: #b6c4d4;
+  --control-border: #8b9cb0;
+  --brand: #1662b3;
+  --brand-hover: #104e91;
+  --brand-soft: #e6f0fb;
+  --brand-text: #12569e;
+  --focus: #2b86d6;
+  /* Менее закруглённые линии — чёткая геометрия 3 · 5 · 6 · 8 px */
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  /* Компактные размеры и плотный ритм — меньше воздуха, больше данных на экране */
+  --control-h: 32px;
+  --control-h-sm: 27px;
+  --field-h: 32px;
+  --rail-w: 50px;
+  --context-w: 280px;
+  --bar-h: 44px;
+  --row: 36px;
+  --row-compact: 30px;
+  --text-h1: 600 21px/28px var(--font-sans);
+  --text-h2: 600 16px/22px var(--font-sans);
+  --text-h3: 600 14px/19px var(--font-sans);
+  --text-ui: 400 13.5px/19px var(--font-sans);
+  --text-ui-strong: 600 13.5px/19px var(--font-sans);
+  --text-control: 500 13px/18px var(--font-sans);
+  --text-table: 400 13px/19px var(--font-sans);
+  --text-small: 400 12px/16px var(--font-sans);
+  --text-doc-title: 600 26px/34px var(--font-sans);
+  --text-doc-h2: 600 19px/26px var(--font-sans);
+  --gr-canvas: #f3f5f8;
+  --gr-shadow-sm: 0 1px 2px rgba(20, 34, 52, 0.05), 0 2px 6px rgba(20, 34, 52, 0.03);
+  --gr-shadow-md: 0 3px 10px rgba(20, 34, 52, 0.07), 0 1px 2px rgba(20, 34, 52, 0.04);
+  --gr-shadow-hover: 0 6px 16px rgba(20, 34, 52, 0.1), 0 1px 3px rgba(20, 34, 52, 0.05);
+  --gr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--gr-canvas);
+}
+
+html[data-design="gran"][data-theme="dark"] {
+  --bg: #0e151f;
+  --surface: #151f2d;
+  --sunken: #111a26;
+  --side: #111b27;
+  --side-hover: #1a293d;
+  --side-selected: #203754;
+  --side-accent: #82c1f7;
+  --ink: #e8eff7;
+  --muted: #98abc0;
+  --line: #27374b;
+  --line-strong: #3c5068;
+  --control-border: #556b84;
+  --brand: #3b93de;
+  --brand-hover: #58a6ea;
+  --on-brand: #ffffff;
+  --brand-soft: rgba(59, 147, 222, 0.17);
+  --brand-text: #85c4fa;
+  --gr-canvas: #0f1722;
+  --gr-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.32);
+  --gr-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.38);
+  --gr-shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.48);
+}
+
+/* ===== Каркас и поверхности Грани (компактные, чёткие) ===== */
+html[data-design="gran"] body.ms.us {
+  background: var(--gr-canvas);
+  font-size: 13.5px;
+}
+html[data-design="gran"] .us-app {
+  background: var(--gr-canvas);
+}
+html[data-design="gran"] .us-rail {
+  background: var(--side);
+  padding: 8px 0 6px;
+  gap: 3px;
+  border-right: 1px solid var(--line);
+}
+html[data-design="gran"] .us-rail__top {
+  height: 38px;
+}
+html[data-design="gran"] .us-rail__top .us-mark {
+  width: 24px;
+  transition: transform 200ms var(--gr-ease);
+}
+html[data-design="gran"] .us-rail__top:hover .us-mark {
+  transform: scale(1.06);
+}
+html[data-design="gran"] .us-ri {
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  color: var(--muted);
+  transition: background 170ms var(--gr-ease), color 160ms, transform 170ms var(--gr-ease);
+}
+html[data-design="gran"] .us-ri:hover {
+  background: var(--side-hover);
+  color: var(--brand-text);
+  transform: translateY(-1px);
+}
+html[data-design="gran"] .us-ri[aria-current="page"] {
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  box-shadow: inset 2px 0 0 var(--brand);
+}
+html[data-design="gran"] .us-hatch {
+  height: 76px;
+  opacity: 0.55;
+}
+
+html[data-design="gran"] .us-col {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+html[data-design="gran"] .us-col__title {
+  padding-inline: 14px 8px;
+  font-size: 14px;
+}
+html[data-design="gran"] .us-col__body {
+  padding: 4px 8px 18px;
+}
+html[data-design="gran"] .us-tree__row {
+  border-radius: 5px;
+  min-height: 30px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  font-size: 13px;
+  transition: background 150ms var(--gr-ease), color 150ms;
+}
+html[data-design="gran"] .us-tree__row[aria-current="page"] {
+  background: var(--brand-soft);
+  color: var(--brand-text);
+}
+
+html[data-design="gran"] .us-page {
+  background: var(--gr-canvas);
+}
+html[data-design="gran"] .us-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 0 14px 0 10px;
+}
+html[data-design="gran"] .us-body {
+  background: var(--gr-canvas);
+}
+
+/* ===== Кнопки, поля, статусы и вкладки (строгие углы 4–6 px + плавная физика) ===== */
+html[data-design="gran"] .ms-btn {
+  border-radius: 5px;
+  padding-inline: 11px;
+  font-weight: 500;
+  transition: transform 150ms var(--gr-ease), box-shadow 170ms var(--gr-ease), background 150ms, border-color 150ms;
+}
+html[data-design="gran"] .ms-btn:active {
+  transform: scale(0.98);
+}
+html[data-design="gran"] .ms-btn--primary {
+  background: linear-gradient(180deg, #1d6ec2 0%, #145aa6 100%);
+  box-shadow: 0 1px 3px rgba(20, 90, 166, 0.24);
+}
+html[data-design="gran"] .ms-btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(20, 90, 166, 0.28);
+}
+html[data-design="gran"] .ms-btn--secondary {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  box-shadow: 0 1px 1px rgba(16, 39, 72, 0.04);
+}
+html[data-design="gran"] .ms-btn--secondary:hover {
+  background: var(--side-hover);
+  border-color: color-mix(in srgb, var(--brand) 38%, var(--line-strong));
+  transform: translateY(-1px);
+}
+html[data-design="gran"] .ms-input,
+html[data-design="gran"] .ms-select {
+  border-radius: 5px;
+  border-color: var(--control-border);
+  transition: border-color 160ms, box-shadow 180ms var(--gr-ease);
+}
+html[data-design="gran"] .ms-input:focus,
+html[data-design="gran"] .ms-select:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 22%, transparent);
+}
+html[data-design="gran"] .ms-status {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+html[data-design="gran"] .ticket-status-trigger {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 5px;
+}
+html[data-design="gran"] .ms-tag {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+}
+html[data-design="gran"] .ms-seg {
+  border-radius: 6px;
+  padding: 2px;
+  background: var(--sunken);
+  border-color: var(--line);
+}
+html[data-design="gran"] .ms-seg button {
+  height: 26px;
+  border-radius: 4px;
+  padding: 0 10px;
+  transition: background 170ms, color 160ms, box-shadow 170ms;
+}
+html[data-design="gran"] .ms-seg button[aria-pressed="true"] {
+  box-shadow: 0 1px 3px rgba(16, 39, 72, 0.1);
+}
+html[data-design="gran"] .ms-tabs {
+  gap: 2px;
+  border-bottom-color: var(--line);
+}
+html[data-design="gran"] .ms-tab {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 5px 5px 0 0;
+  transition: color 150ms, background 150ms;
+}
+html[data-design="gran"] .ms-tab:hover {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+/* ===== Экран 1: Главная клиента (Грань — плотно, чётко, с плавными откликами) ===== */
+html[data-design="gran"] .us-pg {
+  padding: 14px 20px 44px;
+}
+html[data-design="gran"] .us-head {
+  margin-bottom: 12px;
+}
+html[data-design="gran"] .home-search-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+  box-shadow: var(--gr-shadow-sm);
+  margin-bottom: 10px;
+  transition: border-color 170ms, box-shadow 200ms var(--gr-ease);
+}
+html[data-design="gran"] .home-search-wrap:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 16%, transparent), var(--gr-shadow-md);
+}
+html[data-design="gran"] .home-search-wrap .us-toolbar {
+  margin-top: 0;
+  gap: 6px;
+}
+html[data-design="gran"] .home-search-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 0 2px 12px;
+}
+html[data-design="gran"] .home-search-meta .us-subs {
+  margin-top: 0;
+}
+html[data-design="gran"] .home-ai-link {
+  text-decoration: none;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--brand-soft);
+  border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
+  margin-top: 0;
+  font-size: 12.5px;
+  transition: transform 160ms var(--gr-ease), background 150ms;
+}
+html[data-design="gran"] .home-ai-link:hover {
+  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
+  transform: translateY(-1px);
+}
+
+/* Компактные плитки разделов в Грани */
+html[data-design="gran"] .home-sections-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+html[data-design="gran"] .sec-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--gr-shadow-sm);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 180ms var(--gr-ease), box-shadow 180ms var(--gr-ease), border-color 160ms;
+}
+html[data-design="gran"] .sec-card:hover,
+html[data-design="gran"] .sec-card.is-hover {
+  transform: translateY(-2px);
+  box-shadow: var(--gr-shadow-hover);
+  border-color: color-mix(in srgb, var(--brand) 44%, transparent);
+}
+html[data-design="gran"] .sec-card__ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  transition: transform 180ms var(--gr-ease);
+}
+html[data-design="gran"] .sec-card:hover .sec-card__ico,
+html[data-design="gran"] .sec-card.is-hover .sec-card__ico {
+  transform: scale(1.06);
+}
+html[data-design="gran"] .sec-card[data-tone="teal"] .sec-card__ico { background: #e3f4f2; color: #0f6f67; }
+html[data-design="gran"] .sec-card[data-tone="violet"] .sec-card__ico { background: #eeeafc; color: #5b3ca8; }
+html[data-design="gran"] .sec-card[data-tone="amber"] .sec-card__ico { background: #fdf1d9; color: #8c5710; }
+html[data-design="gran"] .sec-card[data-tone="emerald"] .sec-card__ico { background: #e4f3eb; color: #196840; }
+html[data-design="gran"] .sec-card[data-tone="indigo"] .sec-card__ico { background: #e8ecfd; color: #3647a6; }
+html[data-design="gran"][data-theme="dark"] .sec-card__ico { background: rgba(59, 147, 222, 0.16); color: #82c1f7; }
+html[data-design="gran"][data-theme="dark"] .sec-card[data-tone="teal"] .sec-card__ico { background: rgba(45, 212, 191, 0.14); color: #5eead4; }
+html[data-design="gran"][data-theme="dark"] .sec-card[data-tone="violet"] .sec-card__ico { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+html[data-design="gran"][data-theme="dark"] .sec-card[data-tone="amber"] .sec-card__ico { background: rgba(251, 191, 36, 0.14); color: #fcd34d; }
+html[data-design="gran"][data-theme="dark"] .sec-card[data-tone="emerald"] .sec-card__ico { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
+html[data-design="gran"][data-theme="dark"] .sec-card[data-tone="indigo"] .sec-card__ico { background: rgba(129, 140, 248, 0.16); color: #a5b4fc; }
+html[data-design="gran"] .sec-card__name { font: 600 13px/17px var(--font-sans); color: var(--ink); }
+html[data-design="gran"] .sec-card__meta { font: 400 12px/16px var(--font-sans); color: var(--muted); margin-top: 1px; }
+html[data-design="gran"] .home-aside-sections { display: none; }
+
+/* Компактные карточки списков */
+html[data-design="gran"] .us-cols {
+  column-gap: 14px;
+}
+html[data-design="gran"] .us-cols__aside {
+  padding-left: 0;
+  border-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html[data-design="gran"] .us-group {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: var(--gr-shadow-sm);
+}
+html[data-design="gran"] .us-group--first { margin-top: 0; }
+html[data-design="gran"] .us-group__head { margin-bottom: 4px; }
+html[data-design="gran"] .us-list { border-bottom: 0; margin-top: 2px; }
+html[data-design="gran"] .us-row {
+  margin: 0 -6px;
+  padding: 7px 6px;
+  border-radius: 5px;
+  border-top-color: var(--line);
+  transition: background 150ms var(--gr-ease), transform 170ms var(--gr-ease);
+}
+html[data-design="gran"] .us-row:first-child { border-top-color: transparent; }
+html[data-design="gran"] .us-row:hover,
+html[data-design="gran"] .us-row.is-hover {
+  background: var(--side-hover);
+  transform: translateX(3px);
+}
+html[data-design="gran"] .us-row:hover .us-row__t { text-decoration: none; }
+
+/* ===== Экран 2: Статья базы знаний (Грань) ===== */
+html[data-design="gran"] .us-doc {
+  padding: 16px 20px 64px;
+  column-gap: 18px;
+}
+html[data-design="gran"] .us-doc__main {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px 24px;
+  box-shadow: var(--gr-shadow-sm);
+}
+html[data-design="gran"] .ms-prose table {
+  border-radius: 6px;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line-strong);
+}
+html[data-design="gran"] .ms-prose th,
+html[data-design="gran"] .ms-prose td {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 7px 10px;
+}
+html[data-design="gran"] .ms-prose tr:last-child td { border-bottom: 0; }
+html[data-design="gran"] .ms-code { border-radius: 6px; }
+html[data-design="gran"] .ms-video {
+  border-radius: 7px;
+  box-shadow: var(--gr-shadow-md);
+  border-color: var(--line-strong);
+}
+html[data-design="gran"] .ms-fig__frame {
+  border-radius: 7px;
+  box-shadow: var(--gr-shadow-md);
+}
+html[data-design="gran"] .ms-fig__frame:hover img { transform: scale(1.015); }
+html[data-design="gran"] .us-files > li {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: var(--gr-canvas);
+  transition: transform 170ms var(--gr-ease), border-color 150ms, background 150ms;
+}
+html[data-design="gran"] .us-files > li:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--brand) 36%, transparent);
+  background: var(--surface);
+}
+html[data-design="gran"] .us-toc {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px 10px 10px 12px;
+  box-shadow: var(--gr-shadow-sm);
+}
+
+/* ===== Экран 3: Helpdesk (Грань) ===== */
+html[data-design="gran"] .hd-table-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: var(--gr-shadow-sm);
+  overflow: hidden;
+  padding: 2px 4px 4px;
+}
+html[data-design="gran"] .us-table th {
+  background: var(--sunken);
+  border-bottom-color: var(--line);
+  padding: 7px 10px;
+}
+html[data-design="gran"] .us-table td {
+  padding: 7px 10px;
+}
+html[data-design="gran"] .us-table tbody tr {
+  transition: background 130ms;
+}
+html[data-design="gran"] .us-table tbody tr:hover td {
+  background: var(--side-hover);
+}
+html[data-design="gran"] .queue-kanban {
+  gap: 8px;
+  margin-top: 10px;
+}
+html[data-design="gran"] .queue-kanban__column {
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--surface) 64%, var(--bg));
+  border: 1px solid var(--line);
+}
+html[data-design="gran"] .queue-kanban__head {
+  border-radius: 6px 6px 0 0;
+  padding: 7px 10px;
+}
+html[data-design="gran"] .queue-kanban__cards {
+  padding: 6px;
+  gap: 6px;
+}
+html[data-design="gran"] .queue-kanban__card {
+  border-radius: 6px;
+  padding: 8px 10px;
+  border-color: var(--line);
+  box-shadow: var(--gr-shadow-sm);
+  transition: transform 180ms var(--gr-ease), box-shadow 180ms var(--gr-ease), border-color 150ms;
+}
+html[data-design="gran"] .queue-kanban__card:hover,
+html[data-design="gran"] .queue-kanban__card.is-hover {
+  transform: translateY(-2px);
+  box-shadow: var(--gr-shadow-hover);
+  border-color: color-mix(in srgb, var(--brand) 42%, transparent);
+}
+html[data-design="gran"] .us-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html[data-design="gran"] .us-msg {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 11px 13px;
+  background: var(--surface);
+  box-shadow: var(--gr-shadow-sm);
+}
+html[data-design="gran"] .us-msg[data-role="staff"] {
+  background: color-mix(in srgb, var(--brand-soft) 52%, var(--surface));
+  border-color: color-mix(in srgb, var(--brand) 22%, transparent);
+}
+html[data-design="gran"] .us-compose { border-top: 0; padding-top: 0; }
+html[data-design="gran"] .us-compose__box {
+  border-radius: 7px;
+  border-color: var(--line-strong);
+  box-shadow: var(--gr-shadow-sm);
+}
+
+/* ===== Экран 4: Доска маршрутов (Грань) ===== */
+html[data-design="gran"] .rb-work {
+  border-radius: 8px;
+  box-shadow: var(--gr-shadow-md);
+  border-color: var(--line);
+}
+html[data-design="gran"] .rb-stage {
+  background-color: #eef2f7;
+  background-image: radial-gradient(rgba(22, 98, 179, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+html[data-design="gran"][data-theme="dark"] .rb-stage {
+  background-color: #0d1623;
+  background-image: radial-gradient(rgba(133, 196, 250, 0.16) 1px, transparent 1px);
+}
+html[data-design="gran"] .rb-node {
+  border-radius: 6px;
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--c) 44%, transparent);
+  box-shadow: var(--gr-shadow-sm);
+  transition: transform 180ms var(--gr-ease), box-shadow 180ms var(--gr-ease), opacity 150ms, border-color 150ms;
+}
+html[data-design="gran"] .rb-node:hover,
+html[data-design="gran"] .rb-node.is-hover {
+  transform: translateY(-2px);
+  box-shadow: var(--gr-shadow-hover);
+  border-color: var(--c);
+}
+html[data-design="gran"] .rb-node .rb-ico-wrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--cb);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+html[data-design="gran"] .rb-elabel {
+  border-radius: 5px;
+  padding: 3px 8px;
+  box-shadow: 0 1px 4px rgba(16, 39, 72, 0.08);
+}
+html[data-design="gran"] .rb-sim {
+  border-radius: 7px;
+  box-shadow: var(--gr-shadow-sm);
+  border-color: var(--line);
+}

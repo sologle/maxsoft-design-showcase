@@ -9,7 +9,7 @@
   const barCrumbs = document.getElementById('bar-crumbs');
   const barTools = document.getElementById('bar-tools');
 
-  const DESIGN_NAMES = { contour: 'Контур', sreda: 'Среда', vitrina: 'Витрина' };
+  const DESIGN_NAMES = { contour: 'Контур', gran: 'Грань', sreda: 'Среда', vitrina: 'Витрина' };
   const STATE = {
     design: 'contour',
     screen: 'home',
@@ -76,6 +76,7 @@
     if (!DESIGN_NAMES[design]) return;
     STATE.design = design;
     html.dataset.design = design;
+    if (design === 'vitrina') setAssistantOpen(false, false);
     const badge = document.getElementById('dock-current-badge');
     if (badge) badge.textContent = DESIGN_NAMES[design];
     document.querySelectorAll('[data-set-design]').forEach((btn) => {
@@ -161,6 +162,79 @@
     updateChrome();
   }
 
+  /* ===== РЕАЛЬНЫЙ ВИДЖЕТ ИИ-ПОМОЩНИКА (кружок-маскот справа внизу + панель чата справа) ===== */
+  const aiToggleBtn = document.getElementById('kb-assistant-toggle');
+  const aiPane = document.getElementById('kb-assistant');
+  const aiPaneClose = document.getElementById('kb-assistant-close');
+  const aiPaneQ = document.getElementById('kb-assistant-q');
+  const aiPaneAns = document.getElementById('kb-assistant-ans');
+  const aiPaneInput = document.getElementById('kb-assistant-input');
+  let aiOpen = false;
+  let aiArrivalStop = null;
+
+  const AI_ANSWERS = {
+    'Как безопасно обновить сервер до версии 1.0?':
+      'Остановите службы <code>maxsoft</code>, сделайте резервную копию каталога <code>/var/lib/maxsoft</code> и запустите установщик с флагом <code>--upgrade</code> [1]. После запуска проверьте версию командой <code>maxsoft --version</code> — должно быть <code>1.0.0</code>. Откат возможен только из резервной копии [2].',
+    'Как перенести лицензию при замене ПК?':
+      'На старом компьютере закройте программу и запустите мастер деактивации лицензии, затем введите серийный номер на новом рабочем месте [1]. Если старый ПК не включается, оформите обращение в поддержку с номером договора для сброса привязки [2].',
+    'О чём статья про обновление 1.0?':
+      'Статья описывает минимальные и рекомендуемые требования к серверу, команды резервного копирования перед установкой, видеоинструкцию мастера обновления и чек-лист проверки после запуска [1].',
+  };
+
+  function playBubbleReveal(panel, trigger) {
+    if (aiArrivalStop) { aiArrivalStop(); aiArrivalStop = null; }
+    if (html.dataset.embed === '1' || typeof panel.animate !== 'function' || !CSS?.supports?.('clip-path', 'circle(1px at 1px 1px)')) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+    const rect = panel.getBoundingClientRect();
+    const from = trigger?.getBoundingClientRect();
+    if (!rect.width || !rect.height || !from?.width) return;
+    const cx = (from.left + from.width / 2) - rect.left;
+    const cy = (from.top + from.height / 2) - rect.top;
+    const reach = Math.max(Math.hypot(cx, cy), Math.hypot(rect.width - cx, cy), Math.hypot(cx, rect.height - cy), Math.hypot(rect.width - cx, rect.height - cy)) + 6;
+    const r0 = (from.width / 2) * 1.08;
+    const anim = panel.animate(
+      [
+        { clipPath: `circle(${r0.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)` },
+        { clipPath: `circle(${reach.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)` },
+      ],
+      { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    );
+    aiArrivalStop = () => anim.cancel();
+  }
+
+  function setAssistantOpen(open, animate = true, query) {
+    if (STATE.design === 'vitrina' && open) {
+      setHomeAiOpen(true, query);
+      return;
+    }
+    aiOpen = Boolean(open);
+    if (query) {
+      aiPaneQ.textContent = query;
+      aiPaneAns.innerHTML = AI_ANSWERS[query] || `По запросу «${query}» найдены инструкции в разделе «Установка и обновление». Проверьте резервную копию и параметры запуска службы <code>maxsoft</code> [1].`;
+    }
+    if (aiPane) {
+      aiPane.hidden = !aiOpen;
+      if (!aiOpen) aiPane.style.clipPath = '';
+    }
+    if (aiToggleBtn) aiToggleBtn.setAttribute('aria-expanded', String(aiOpen));
+    if (aiOpen && animate && aiPane) playBubbleReveal(aiPane, aiToggleBtn);
+  }
+
+  aiToggleBtn?.addEventListener('click', () => setAssistantOpen(!aiOpen, true));
+  aiPaneClose?.addEventListener('click', () => setAssistantOpen(false, false));
+  document.querySelectorAll('[data-ai-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => setAssistantOpen(true, false, btn.dataset.aiPrompt));
+  });
+  document.getElementById('kb-assistant-send')?.addEventListener('click', () => {
+    const q = (aiPaneInput?.value || '').trim();
+    if (!q) return;
+    setAssistantOpen(true, false, q);
+    aiPaneInput.value = '';
+  });
+  document.getElementById('kb-assistant-clear')?.addEventListener('click', () => {
+    if (aiPaneInput) { aiPaneInput.value = ''; aiPaneInput.focus(); }
+  });
+
   /* ===== ЭКРАН 1: ГЛАВНАЯ — ПОИСК, ИИ И SPOTLIGHT ===== */
   const aiBtn = document.getElementById('home-ai-btn');
   const aiDrawer = document.getElementById('home-ai-drawer');
@@ -183,7 +257,10 @@
         : 'Поиск по базе знаний';
     }
   }
-  aiBtn.addEventListener('click', () => setHomeAiOpen(aiDrawer.hidden));
+  aiBtn.addEventListener('click', () => {
+    if (STATE.design === 'vitrina') setHomeAiOpen(aiDrawer.hidden);
+    else setAssistantOpen(true, true);
+  });
   aiClose.addEventListener('click', () => setHomeAiOpen(false));
   if (vtPill) {
     vtPill.querySelectorAll('button').forEach((b) => {
@@ -790,8 +867,9 @@
     });
     const list = [
       { id: 'contour', title: '01 · Контур · текущий' },
-      { id: 'sreda', title: '02 · Среда · мягкий' },
-      { id: 'vitrina', title: '03 · Витрина · портальный' },
+      { id: 'gran', title: '02 · Грань · плотный + анимации' },
+      { id: 'sreda', title: '03 · Среда · мягкий' },
+      { id: 'vitrina', title: '04 · Витрина · портальный' },
     ];
     cmpGrid.innerHTML = list.map((d) => `
       <div class="compare-modal__cell">
@@ -814,15 +892,24 @@
   });
   window.addEventListener('resize', () => { if (!cmpModal.hidden) layoutCompareFrames(); });
 
-  // Горячие клавиши (1/2/3 для стилей, Esc для закрытия)
+  // Горячие клавиши (1/2/3/4 для стилей, Ctrl+/ для ИИ-помощника, Esc для закрытия)
   document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && !e.metaKey && !e.altKey && (e.key === '/' || e.code === 'Slash')) {
+      if (STATE.design !== 'vitrina') {
+        e.preventDefault();
+        setAssistantOpen(!aiOpen, true);
+      }
+      return;
+    }
     if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
     if (e.key === '1') setDesign('contour');
-    else if (e.key === '2') setDesign('sreda');
-    else if (e.key === '3') setDesign('vitrina');
+    else if (e.key === '2') setDesign('gran');
+    else if (e.key === '3') setDesign('sreda');
+    else if (e.key === '4') setDesign('vitrina');
     else if (e.key === 'Escape') {
       setLightbox(false);
       setMobDrawer(false);
+      setAssistantOpen(false, false);
       cmpModal.hidden = true;
       dockPanel.hidden = true;
     }
@@ -883,11 +970,60 @@
     },
     setCardHover(idx, mx, my) {
       document.querySelectorAll('.sec-card').forEach((c, i) => {
-        if (i === idx) {
+        const active = i === idx;
+        c.classList.toggle('is-hover', active);
+        if (active && typeof mx === 'number') {
           c.style.setProperty('--mx', `${mx}px`);
           c.style.setProperty('--my', `${my}px`);
         }
       });
+    },
+    setRowHover(idx) {
+      document.querySelectorAll('#screen-home .us-row').forEach((el, i) => el.classList.toggle('is-hover', i === idx));
+    },
+    setKanbanHover(idx) {
+      document.querySelectorAll('#hd-kanban-pane .queue-kanban__card').forEach((el, i) => el.classList.toggle('is-hover', i === idx));
+    },
+    setRouteHover(nodeId) {
+      document.querySelectorAll('.rb-node').forEach((el) => el.classList.toggle('is-hover', el.dataset.nodeId === nodeId));
+    },
+    setMascotHover(on) {
+      if (aiToggleBtn) aiToggleBtn.classList.toggle('is-hover', Boolean(on));
+    },
+    setMascotPhase(t) {
+      const br = document.getElementById('mascot-br');
+      const tl = document.getElementById('mascot-tl');
+      const blL = document.getElementById('mascot-bl-l');
+      const blR = document.getElementById('mascot-bl-r');
+      if (br) {
+        const s = 1 + 0.014 * (0.5 - 0.5 * Math.cos((t / 4) * Math.PI * 2));
+        br.style.transform = `translateY(${(-0.4 * (s - 1) / 0.014).toFixed(2)}px) scale(${s.toFixed(4)})`;
+      }
+      if (tl) {
+        const m = t % 8;
+        const rot = m > 4.5 && m < 6.4 ? -3.2 * Math.sin(((m - 4.5) / 1.9) * Math.PI) : 0;
+        tl.style.transform = `rotate(${rot.toFixed(2)}deg)`;
+      }
+      const m8 = t % 8;
+      const sy = (m8 > 1.4 && m8 < 1.62) ? (1 - 0.9 * Math.sin(((m8 - 1.4) / 0.22) * Math.PI)) : 1;
+      if (blL) blL.style.transform = `scaleY(${sy.toFixed(3)})`;
+      if (blR) blR.style.transform = `scaleY(${sy.toFixed(3)})`;
+    },
+    setAssistantOpen(open, revealProgress = 1, query) {
+      if (STATE.design === 'vitrina') {
+        setHomeAiOpen(open, query);
+        return;
+      }
+      setAssistantOpen(open, false, query);
+      if (open && aiPane) {
+        const p = Math.max(0, Math.min(1, revealProgress));
+        if (p < 0.995) {
+          const r = 34 + p * 1120;
+          aiPane.style.clipPath = `circle(${r.toFixed(1)}px at calc(100% - 58px) calc(100% - 58px))`;
+        } else {
+          aiPane.style.clipPath = '';
+        }
+      }
     },
     getScrollMax() { return Math.max(0, mainScroll.scrollHeight - mainScroll.clientHeight); },
     getState() { return { ...STATE }; },

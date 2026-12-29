@@ -5,6 +5,7 @@ html[data-embed="1"] .demo-dock { display: none !important; }
 
 html:not([data-embed="1"]) .us-app {
   height: calc(100vh - 48px);
+  height: calc(100dvh - 48px);
   min-height: 460px;
 }
 
@@ -149,7 +150,7 @@ html:not([data-embed="1"]) .us-app {
 
 .demo-dock__designs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 5px;
 }
 .demo-dock__btn {
@@ -223,9 +224,10 @@ html:not([data-embed="1"]) .us-app {
 .demo-dock__compare:hover { background: rgba(49, 145, 209, 0.3); color: #fff; }
 
 @media (max-width: 760px) {
-  .demo-bar { padding: 0 10px; gap: 8px; }
-  .demo-bar__label { display: none; }
-  .demo-bar__tab { padding: 0 8px; font-size: 11.5px; }
+  .demo-bar { padding: 0 8px; gap: 6px; }
+  .demo-bar__label, .demo-bar__num { display: none; }
+  .demo-bar__tabs { overflow-x: auto; max-width: calc(100vw - 104px); }
+  .demo-bar__tab { padding: 0 7px; font-size: 11.5px; }
   .demo-dock__fab span:not(.demo-dock__badge) { display: none; }
-  .demo-dock__fab { padding: 0 8px; gap: 6px; }
+  .demo-dock__fab { padding: 0 7px; gap: 5px; flex: none; }
 }

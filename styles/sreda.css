@@ -343,7 +343,8 @@ html[data-design="sreda"] .sec-card {
   color: var(--ink);
   transition: transform 200ms var(--sr-ease), box-shadow 200ms var(--sr-ease), border-color 180ms;
 }
-html[data-design="sreda"] .sec-card:hover {
+html[data-design="sreda"] .sec-card:hover,
+html[data-design="sreda"] .sec-card.is-hover {
   transform: translateY(-2px);
   box-shadow: var(--sr-shadow-hover);
   border-color: color-mix(in srgb, var(--brand) 36%, transparent);
@@ -357,7 +358,8 @@ html[data-design="sreda"] .sec-card__ico {
   flex: none;
   transition: transform 200ms var(--sr-ease);
 }
-html[data-design="sreda"] .sec-card:hover .sec-card__ico { transform: scale(1.06); }
+html[data-design="sreda"] .sec-card:hover .sec-card__ico,
+html[data-design="sreda"] .sec-card.is-hover .sec-card__ico { transform: scale(1.06); }
 html[data-design="sreda"] .sec-card[data-tone="blue"] .sec-card__ico { background: #e6f2fc; color: #1565c0; }
 html[data-design="sreda"] .sec-card[data-tone="teal"] .sec-card__ico { background: #e2f6f3; color: #0f766e; }
 html[data-design="sreda"] .sec-card[data-tone="violet"] .sec-card__ico { background: #efeafb; color: #5f3fb0; }
@@ -410,7 +412,8 @@ html[data-design="sreda"] .us-row {
   transition: background 160ms var(--sr-ease), transform 180ms var(--sr-ease);
 }
 html[data-design="sreda"] .us-row:first-child { border-top-color: transparent; }
-html[data-design="sreda"] .us-row:hover {
+html[data-design="sreda"] .us-row:hover,
+html[data-design="sreda"] .us-row.is-hover {
   background: var(--side-hover);
   transform: translateX(3px);
 }
@@ -519,7 +522,8 @@ html[data-design="sreda"] .queue-kanban__card {
   box-shadow: var(--sr-shadow-sm);
   transition: transform 200ms var(--sr-ease), box-shadow 200ms var(--sr-ease), border-color 160ms;
 }
-html[data-design="sreda"] .queue-kanban__card:hover {
+html[data-design="sreda"] .queue-kanban__card:hover,
+html[data-design="sreda"] .queue-kanban__card.is-hover {
   transform: translateY(-2px);
   box-shadow: var(--sr-shadow-hover);
   border-color: color-mix(in srgb, var(--brand) 38%, transparent);
@@ -572,7 +576,8 @@ html[data-design="sreda"] .rb-node {
   box-shadow: var(--sr-shadow-sm);
   transition: transform 200ms var(--sr-ease), box-shadow 200ms var(--sr-ease), opacity 160ms, border-color 160ms;
 }
-html[data-design="sreda"] .rb-node:hover {
+html[data-design="sreda"] .rb-node:hover,
+html[data-design="sreda"] .rb-node.is-hover {
   transform: translateY(-2px);
   box-shadow: var(--sr-shadow-hover);
   border-color: var(--c);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Максофт — Контур, Среда и Витрина</title>
+  <title>Максофт — Контур, Грань, Среда и Витрина</title>
   <link rel="stylesheet" href="./fonts/contour-fonts.css">
   <link rel="stylesheet" href="./fonts/onest.css">
   <link rel="stylesheet" href="./fonts/manrope.css">
@@ -11,8 +11,10 @@
   <link rel="stylesheet" href="./styles/bundle.css">
   <link rel="stylesheet" href="./styles/shell.css">
   <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/gran.css">
   <link rel="stylesheet" href="./styles/sreda.css">
   <link rel="stylesheet" href="./styles/vitrina.css">
+  <link rel="stylesheet" href="./styles/assistant-widget.css">
   <link rel="stylesheet" href="./styles/showcase-dock.css">
 </head>
 <body class="ms us">
@@ -654,7 +656,7 @@ sudo ./install-1.0.sh --upgrade</pre>
                 <!-- Интерактивный холст схемы маршрута -->
                 <div class="rb-stage" id="rb-stage">
                   <div class="rb-viewport" id="rb-viewport">
-                    <svg class="rb-svg" id="rb-svg" viewBox="0 0 740 356" preserveAspectRatio="xMinYMin meet"></svg>
+                    <svg class="rb-svg" id="rb-svg" viewBox="0 0 776 356" preserveAspectRatio="xMinYMin meet"></svg>
                     <div id="rb-nodes"></div>
                     <div id="rb-labels"></div>
                   </div>
@@ -720,11 +722,11 @@ sudo ./install-1.0.sh --upgrade</pre>
   </div>
 </div>
 
-<!-- Режим живого сравнения всех 3 стилей одновременно -->
+<!-- Режим живого сравнения всех 4 стилей одновременно (2×2) -->
 <div class="compare-modal" id="compare-modal" hidden>
   <div class="compare-modal__bar">
     <div style="display:flex;align-items:center;gap:12px">
-      <strong>Сравнение трёх вариантов дизайна на одном экране</strong>
+      <strong>Сравнение четырёх вариантов дизайна на одном экране</strong>
       <div class="demo-dock__screens" style="display:inline-flex;gap:4px">
         <button class="demo-dock__chip" data-cmp-screen="home" aria-pressed="true">Главная</button>
         <button class="demo-dock__chip" data-cmp-screen="article" aria-pressed="false">База знаний</button>
@@ -736,6 +738,105 @@ sudo ./install-1.0.sh --upgrade</pre>
   </div>
   <div class="compare-modal__grid" id="compare-grid"></div>
 </div>
+
+<!-- Реальный виджет ИИ-помощника (кружок с маскотом справа внизу + панель чата справа; в Контуре, Грани и Среде) -->
+<button type="button" class="kb-assistant-toggle" id="kb-assistant-toggle" aria-label="ИИ-помощник" aria-expanded="false" aria-controls="kb-assistant" aria-keyshortcuts="Control+/">
+  <span class="kb-assistant-toggle-art" aria-hidden="true">
+    <span class="kb-assistant-toggle-press">
+      <svg class="rgp2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="rgp2-h-main" d="M32 52.25C20 52.25 10.4 49.2 8 43.4Q7 42.2 5.2 41.8Q6.4 41 7 39.4C7.1 37.2 7.9 34.8 9.2 32.2C10.4 29.8 12 27.6 12.75 25.25C12.75 21.5 12.75 16 15.5 15C17.75 14.25 20.75 16.75 23.25 18.75Q32 15.25 40.75 18.75C43.25 16.75 46.250 14.25 48.5 15C51.25 16 51.25 21.5 51.25 25.25C52 27.6 53.6 29.8 54.8 32.2C56.1 34.8 56.9 37.2 57 39.4Q57.6 41 58.8 41.8Q57 42.2 56 43.4C53.6 49.2 44 52.25 32 52.25Z"/>
+          <clipPath id="rgp2-c-main"><use href="#rgp2-h-main"/></clipPath>
+        </defs>
+        <circle class="rgp2-plate" cx="32" cy="32" r="30.5"/>
+        <circle class="rgp2-glaze" cx="32" cy="32" r="28.4"/>
+        <path class="rgp2-foot" d="M12.5 46.5A24.5 24.5 0 0 0 51.5 46.5"/>
+        <g class="rgp2-br" id="mascot-br">
+          <g class="rgp2-tl" id="mascot-tl">
+            <g transform="translate(32 33.5) scale(.9) translate(-32 -34)">
+              <use class="rgp2-fill" href="#rgp2-h-main"/>
+              <path class="rgp2-brow" clip-path="url(#rgp2-c-main)" d="M3 30.4C10 27.6 15 24 22.6 24.6C27 25 29.6 28.2 32 32.6C34.4 28.2 37 25 41.4 24.6C49 24 54 27.6 61 30.4L61 8L3 8Z"/>
+              <path class="rgp2-ear" d="M16.4 23C16.2 20 16.6 18.4 17.6 18.3C18.6 18.2 20 19.3 21.2 20.4"/>
+              <path class="rgp2-ear" d="M47.6 23C47.8 20 47.4 18.4 46.4 18.3C45.4 18.2 44 19.3 42.8 20.4"/>
+              <ellipse class="rgp2-spot" cx="32" cy="20.7" rx="1.25" ry="1.9"/>
+              <ellipse class="rgp2-spot" cx="27.8" cy="22" rx="1.1" ry="1.7" transform="rotate(-22 27.8 22)"/>
+              <ellipse class="rgp2-spot" cx="36.2" cy="22" rx="1.1" ry="1.7" transform="rotate(22 36.2 22)"/>
+              <ellipse class="rgp2-spot" cx="29.9" cy="25.9" rx="1" ry="1.5" transform="rotate(-12 29.9 25.9)"/>
+              <ellipse class="rgp2-spot" cx="34.1" cy="25.9" rx="1" ry="1.5" transform="rotate(12 34.1 25.9)"/>
+              <path class="rgp2-stripe" d="M12.4 37.2Q15.8 35.4 19.8 35.6Q16 37.2 12.8 39.2A1 1 0 0 1 12.4 37.2Z"/>
+              <path class="rgp2-stripe" d="M13.6 43.2Q17 41.2 21 41.2Q17.2 42.9 14 45.1A1 1 0 0 1 13.6 43.2Z"/>
+              <path class="rgp2-stripe" d="M51.6 37.2Q48.2 35.4 44.2 35.6Q48 37.2 51.2 39.2A1 1 0 0 0 51.6 37.2Z"/>
+              <path class="rgp2-stripe" d="M50.4 43.2Q47 41.2 43 41.2Q46.8 42.9 50 45.1A1 1 0 0 0 50.4 43.2Z"/>
+              <g class="rgp2-gl">
+                <g class="rgp2-bl" id="mascot-bl-l">
+                  <ellipse class="rgp2-iris" cx="22.6" cy="30.4" rx="2.7" ry="3.3"/>
+                  <circle class="rgp2-gt" cx="23.6" cy="29" r="1.05"/>
+                  <circle class="rgp2-gs" cx="21.7" cy="31.7" r=".5"/>
+                </g>
+                <g class="rgp2-bl" id="mascot-bl-r">
+                  <ellipse class="rgp2-iris" cx="41.4" cy="30.4" rx="2.7" ry="3.3"/>
+                  <circle class="rgp2-gt" cx="42.4" cy="29" r="1.05"/>
+                  <circle class="rgp2-gs" cx="40.5" cy="31.7" r=".5"/>
+                </g>
+              </g>
+              <path class="rgp2-nose" d="M29.9 36.4Q32 35.9 34.1 36.4Q33.4 38.2 32 38.9Q30.6 38.2 29.9 36.4Z"/>
+              <g class="rgp2-m1">
+                <path class="rgp2-mouth" d="M32 38.9V40.4M27.2 40Q29.6 43.4 32 40.4Q34.4 43.4 36.8 40"/>
+              </g>
+              <g class="rgp2-m2">
+                <path class="rgp2-open" d="M29.3 42.3Q32 41.3 34.7 42.3Q33.8 45.4 32 45.4Q30.2 45.4 29.3 42.3Z"/>
+                <path class="rgp2-mouth" d="M32 38.9V40.4M26.6 39.6Q29.4 44.2 32 40.4Q34.6 44.2 37.4 39.6"/>
+              </g>
+              <use class="rgp2-line" href="#rgp2-h-main"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </span>
+  </span>
+  <span class="kb-assistant-toggle-tip" role="tooltip">ИИ-помощник</span>
+</button>
+
+<aside class="kb-assistant-pane" id="kb-assistant" aria-label="Помощник по базе знаний" hidden>
+  <div class="kb-assistant__head">
+    <span class="kb-assistant__mascot-mini" aria-hidden="true">
+      <svg class="rgp2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="26" height="26"><defs><path id="rgp2-h-mini" d="M32 52.25C20 52.25 10.4 49.2 8 43.4Q7 42.2 5.2 41.8Q6.4 41 7 39.4C7.1 37.2 7.9 34.8 9.2 32.2C10.4 29.8 12 27.6 12.75 25.25C12.75 21.5 12.75 16 15.5 15C17.75 14.25 20.75 16.75 23.25 18.75Q32 15.25 40.75 18.75C43.25 16.75 46.250 14.25 48.5 15C51.25 16 51.25 21.5 51.25 25.25C52 27.6 53.6 29.8 54.8 32.2C56.1 34.8 56.9 37.2 57 39.4Q57.6 41 58.8 41.8Q57 42.2 56 43.4C53.6 49.2 44 52.25 32 52.25Z"/></defs><circle class="rgp2-plate" cx="32" cy="32" r="30.5"/><g transform="translate(32 33.5) scale(.9) translate(-32 -34)"><use class="rgp2-fill" href="#rgp2-h-mini"/><ellipse class="rgp2-iris" cx="22.6" cy="30.4" rx="2.7" ry="3.3"/><ellipse class="rgp2-iris" cx="41.4" cy="30.4" rx="2.7" ry="3.3"/><path class="rgp2-nose" d="M29.9 36.4Q32 35.9 34.1 36.4Q33.4 38.2 32 38.9Q30.6 38.2 29.9 36.4Z"/><path class="rgp2-mouth" d="M32 38.9V40.4M27.2 40Q29.6 43.4 32 40.4Q34.4 43.4 36.8 40"/><use class="rgp2-line" href="#rgp2-h-mini"/></g></svg>
+    </span>
+    <h2 class="kb-assistant__title">Помощник по базе знаний</h2>
+    <button class="us-ib us-ib--sm" id="kb-assistant-close" type="button" aria-label="Закрыть помощника"><i class="ms-i ms-i--x ms-i--sm"></i></button>
+  </div>
+  <div class="kb-assistant__scope">
+    <label for="kb-assistant-scope-sel">Где искать ответ</label>
+    <select class="ms-select" id="kb-assistant-scope-sel">
+      <option value="all">Все доступные статьи</option>
+      <option value="article">Статья «Установка обновления 1.0 на сервер»</option>
+      <option value="section">Раздел · Установка и обновление</option>
+    </select>
+  </div>
+  <div class="kb-assistant__body" id="kb-assistant-body">
+    <div class="kb-assistant__prompts">
+      <button type="button" data-ai-prompt="Как безопасно обновить сервер до версии 1.0?">Как установить обновление?</button>
+      <button type="button" data-ai-prompt="Как перенести лицензию при замене ПК?">Как перенести лицензию?</button>
+      <button type="button" data-ai-prompt="О чём статья про обновление 1.0?">О чём эта статья?</button>
+    </div>
+    <div class="kb-assistant__q" id="kb-assistant-q">Как безопасно обновить сервер до версии 1.0?</div>
+    <div class="kb-assistant__ans-head"><i class="ms-i ms-i--message-square ms-i--sm"></i><span>Ответ по статьям</span></div>
+    <p class="kb-assistant__ans" id="kb-assistant-ans">Остановите службы <code>maxsoft</code>, сделайте резервную копию каталога <code>/var/lib/maxsoft</code> и запустите установщик с флагом <code>--upgrade</code> [1]. После запуска проверьте версию командой <code>maxsoft --version</code> — должно быть <code>1.0.0</code>. Откат возможен только из резервной копии [2].</p>
+    <div class="kb-assistant__sources-title">Источники</div>
+    <ul class="kb-assistant__sources">
+      <li><a href="#article" data-nav="article"><span>[1] Установка обновления 1.0 на сервер<small>К заголовку статьи</small></span><i class="ms-i ms-i--arrow-right ms-i--sm"></i></a></li>
+      <li><a href="#article" data-nav="article"><span>[2] Откат обновления и резервная копия<small>Установка и обновление</small></span><i class="ms-i ms-i--arrow-right ms-i--sm"></i></a></li>
+    </ul>
+  </div>
+  <div class="kb-assistant__compose">
+    <label for="kb-assistant-input">Ваш вопрос</label>
+    <textarea id="kb-assistant-input" placeholder="Спросите по базе знаний…"></textarea>
+    <div class="kb-assistant__compose-foot">
+      <button class="ms-btn ms-btn--ghost ms-btn--sm" id="kb-assistant-clear" type="button"><i class="ms-i ms-i--plus ms-i--sm"></i>Новый вопрос</button>
+      <button class="ms-btn ms-btn--primary ms-btn--sm" id="kb-assistant-send" type="button"><i class="ms-i ms-i--send ms-i--sm"></i>Спросить</button>
+    </div>
+  </div>
+</aside>
 
 <!-- Мобильное меню навигации (открывается по кнопке меню на узких экранах) -->
 <div class="mob-drawer" id="mobile-nav-drawer" hidden>
@@ -765,11 +866,12 @@ sudo ./install-1.0.sh --upgrade</pre>
     </div>
 
     <div class="demo-dock__sec">
-      <div class="demo-dock__lbl"><span>Вариант дизайна</span><span>клавиши 1 · 2 · 3</span></div>
+      <div class="demo-dock__lbl"><span>Вариант дизайна</span><span>клавиши 1 · 2 · 3 · 4</span></div>
       <div class="demo-dock__designs">
-        <button class="demo-dock__btn" data-set-design="contour" aria-pressed="true">Контур<small>текущий</small></button>
-        <button class="demo-dock__btn" data-set-design="sreda" aria-pressed="false">Среда<small>мягкий</small></button>
-        <button class="demo-dock__btn" data-set-design="vitrina" aria-pressed="false">Витрина<small>портальный</small></button>
+        <button class="demo-dock__btn" data-set-design="contour" aria-pressed="true">01 · Контур<small>текущий, строгий</small></button>
+        <button class="demo-dock__btn" data-set-design="gran" aria-pressed="false">02 · Грань<small>плотный + анимации</small></button>
+        <button class="demo-dock__btn" data-set-design="sreda" aria-pressed="false">03 · Среда<small>мягкий, больше воздуха</small></button>
+        <button class="demo-dock__btn" data-set-design="vitrina" aria-pressed="false">04 · Витрина<small>портальный, ИИ в поиске</small></button>
       </div>
     </div>
 
@@ -789,7 +891,7 @@ sudo ./install-1.0.sh --upgrade</pre>
         <button class="demo-dock__chip" data-set-theme="light" aria-pressed="true">Светлая</button>
         <button class="demo-dock__chip" data-set-theme="dark" aria-pressed="false">Тёмная</button>
       </div>
-      <button class="demo-dock__compare" id="dock-compare" type="button">Сравнить все 3 варианта на одном экране</button>
+      <button class="demo-dock__compare" id="dock-compare" type="button">Сравнить все 4 варианта на одном экране</button>
     </div>
   </div>
 
@@ -797,9 +899,10 @@ sudo ./install-1.0.sh --upgrade</pre>
     <div class="demo-bar__left">
       <span class="demo-bar__label">Стенд сравнения</span>
       <div class="demo-bar__tabs" role="group" aria-label="Быстрый выбор варианта">
-        <button class="demo-bar__tab" type="button" data-set-design="contour" aria-pressed="true">01 · Контур</button>
-        <button class="demo-bar__tab" type="button" data-set-design="sreda" aria-pressed="false">02 · Среда</button>
-        <button class="demo-bar__tab" type="button" data-set-design="vitrina" aria-pressed="false">03 · Витрина</button>
+        <button class="demo-bar__tab" type="button" data-set-design="contour" aria-pressed="true"><span class="demo-bar__num">01 · </span>Контур</button>
+        <button class="demo-bar__tab" type="button" data-set-design="gran" aria-pressed="false"><span class="demo-bar__num">02 · </span>Грань</button>
+        <button class="demo-bar__tab" type="button" data-set-design="sreda" aria-pressed="false"><span class="demo-bar__num">03 · </span>Среда</button>
+        <button class="demo-bar__tab" type="button" data-set-design="vitrina" aria-pressed="false"><span class="demo-bar__num">04 · </span>Витрина</button>
       </div>
     </div>
     <button class="demo-dock__fab" id="dock-fab" type="button" aria-expanded="false">
