@@ -501,7 +501,7 @@ html[data-design="vitrina"] .home-hero .us-subs a:hover {
   transform: translateY(-1px);
 }
 
-/* Компактные горизонтальные бенто-плитки разделов с фирменной палитрой Максофт и spotlight */
+/* Компактные горизонтальные бенто-плитки разделов с фирменной палитрой Макссофт и spotlight */
 html[data-design="vitrina"] .home-sections-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

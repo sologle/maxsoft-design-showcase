@@ -1,4 +1,4 @@
-/* Максофт — единый интерактивный движок для 4 реальных экранов и 3 вариантов дизайна.
+/* Макссофт — единый интерактивный движок для 4 реальных экранов и 3 вариантов дизайна.
    Также предоставляет детерминированный API window.MAXSOFT_DEMO для рендера 60fps видео. */
 (function () {
   const html = document.documentElement;
@@ -365,7 +365,7 @@
   document.querySelectorAll('[data-helpful]').forEach((b) => {
     b.addEventListener('click', () => {
       document.getElementById('helpful-note').textContent = b.dataset.helpful === 'yes'
-        ? 'Спасибо! Отметка передана команде Максофт.'
+        ? 'Спасибо! Отметка передана команде Макссофт.'
         : 'Спасибо за сигнал — проверим и дополним инструкцию.';
     });
   });
@@ -1248,13 +1248,18 @@
         stMenu.style.transform = `translateY(${((1 - p) * -6).toFixed(2)}px) scale(${(0.97 + 0.03 * p).toFixed(4)})`;
       }
     },
-    setScenarioResultSmooth(text, p01) {
+    setScenarioResultSmooth(text, p01, reserve = false) {
       const box = document.getElementById('sim-result');
       const p = Math.max(0, Math.min(1, p01 || 0));
       if (!box) return;
-      if (!text || p <= 0.005) { box.hidden = true; return; }
-      document.getElementById('sim-result-text').textContent = text;
+      if (!reserve && (!text || p <= 0.005)) {
+        box.hidden = true;
+        box.style.visibility = '';
+        return;
+      }
+      if (text) document.getElementById('sim-result-text').textContent = text;
       box.hidden = false;
+      box.style.visibility = p <= 0.005 ? 'hidden' : 'visible';
       box.style.opacity = p.toFixed(3);
       box.style.transform = `translateY(${((1 - p) * 6).toFixed(2)}px)`;
     },
